@@ -1,4 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://vertriebsportal.ch/</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://vertriebsportal.ch/</loc><lastmod>2026-12-07</lastmod><priority>1.0</priority></url>
+  <url><loc>https://vertriebsportal.ch/branchen/handwerk/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://vertriebsportal.ch/branchen/autogarage/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://vertriebsportal.ch/branchen/praxis/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://vertriebsportal.ch/branchen/agentur/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://vertriebsportal.ch/branchen/dienstleister/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://vertriebsportal.ch/branchen/immobilien/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://vertriebsportal.ch/branchen/versicherung-finanzen/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://vertriebsportal.ch/branchen/gastronomie-handel/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://vertriebsportal.ch/branchen/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://vertriebsportal.ch/leistungen/website-erstellen-lassen/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://vertriebsportal.ch/leistungen/google-ads/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://vertriebsportal.ch/leistungen/social-media-werbung/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://vertriebsportal.ch/leistungen/grafikdesign-video/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://vertriebsportal.ch/leistungen/seo/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://vertriebsportal.ch/leistungen/marketing-beratung/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://vertriebsportal.ch/leistungen/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://vertriebsportal.ch/ratgeber/was-kostet-eine-website/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://vertriebsportal.ch/ratgeber/google-ads-fuer-kmu/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://vertriebsportal.ch/ratgeber/website-checkliste-kmu/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://vertriebsportal.ch/ratgeber/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://vertriebsportal.ch/webdesign-liechtenstein/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
 </urlset>
