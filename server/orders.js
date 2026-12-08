@@ -57,7 +57,7 @@ function resolveItem(raw) {
   return {
     category, productId, title: product.name,
     description,
-    quantity, unitPrice: product.price, total,
+    quantity, unitPrice: product.price, total, noDiscount: product.noDiscount === true,
   };
 }
 
@@ -178,7 +178,9 @@ router.post('/', async (req, res, next) => {
     const { rows: countRows } = await db.query('SELECT COUNT(*)::int AS n FROM orders WHERE user_id = $1', [req.user.id]);
     const isFirstOrder = countRows[0].n === 0;
     const discountPercent = isFirstOrder ? FIRST_ORDER_DISCOUNT_PERCENT : 0;
-    const discountAmount = Math.round(listSubtotal * (discountPercent / 100) * 100) / 100;
+    // Aktionsprodukte (noDiscount) sind vom Neukundenrabatt ausgenommen.
+    const discountable = items.filter((it) => !it.noDiscount).reduce((s, it) => s + it.total, 0);
+    const discountAmount = Math.round(discountable * (discountPercent / 100) * 100) / 100;
     const subtotal = Math.round((listSubtotal - discountAmount) * 100) / 100;
 
     // Rechnungsadresse fürs nächste Mal im Profil vormerken.

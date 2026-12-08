@@ -7,6 +7,8 @@
 
 // Pakete aus Einzelleistungen (Preis = Summe der Einzelpreise).
 const PACKAGE_PRODUCTS = {
+  pk0: { name: 'Website-Start 2027', price: 350, unit: 'Einmalig', noDiscount: true,
+    includes: 'Einseitige Website auf Basis der Branchen-Vorlage, angepasst mit Logo, Farben, Texten und Kontaktdaten, Kontaktformular, für Handy optimiert, Google-Grundlagen. Einmalig, ohne Abo. Domain und Hosting nicht inbegriffen.' },
   pk1: { name: 'Paket «Online-Start»', price: 1240, unit: 'Pauschal',
     includes: 'Website-Vorlage für deine Branche, Grafikdesign-Paket' },
   pk2: { name: 'Paket «Sichtbar in der Region»', price: 1970, unit: 'Pauschal',
