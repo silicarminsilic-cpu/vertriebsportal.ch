@@ -37,16 +37,19 @@ die Netlify Function nutzt, siehe `server/app.js`).
 
 - **Registrierung/Login**: eigene Benutzerkonten in Postgres, Passwörter gehasht mit
   bcrypt, Sitzung über ein signiertes, httpOnly-Cookie.
-- **Warenkorb**: Leads, Kampagnen, Landingpages und Marketingservices lassen sich frei
+- **Warenkorb**: Pakete, Kampagnen, Landingpages und Marketingservices lassen sich frei
   auswählen, in den Warenkorb legen, Mengen anpassen und gesammelt verbindlich bestellen –
   kein Guthaben/Vorauszahlung nötig, wie in einem normalen Online-Shop.
 - **Offerte & Rechnung per E-Mail**: Beim verbindlichen Bestellen werden serverseitig zwei
   PDFs (Offerte, Rechnung mit MWST-Ausweis, Zahlungsinformationen, allen Positionen)
   erzeugt und an die registrierte E-Mail-Adresse verschickt. Beide Dokumente lassen sich
   zusätzlich unter "Rechnungen" im Portal jederzeit erneut herunterladen.
-- Bestellte Leads werden **separat** für den Kunden zusammengestellt und im Portal unter
-  "Meine Aufträge" bereitgestellt (Status "Bestellung eingegangen" bis zur manuellen
-  Erfüllung durch das Team – dafür gibt es aktuell noch keine Admin-Oberfläche).
+- **Pakete** (Online-Start, Sichtbar in der Region, Komplett 2027) werden mit Branche
+  bestellt; der Preis ist die Summe der enthaltenen Einzelleistungen.
+- **Rechtliche Hinweise**: Registrierung und jede Bestellung verlangen eine aktive
+  Bestätigung; Zeitpunkt und Version werden in `users`/`orders` gespeichert.
+- Bestellungen erscheinen im Portal unter "Meine Aufträge" (Status "Bestellung eingegangen"
+  bis zur Bearbeitung durch das Team).
 
 Alle übrigen Demo-Bereiche (Pipeline, Budget/Wallet, Termine, Herausgeber-Ansicht) nutzen
 weiterhin den bisherigen Vorschau-Speicher (`window.storage`) und sind ausserhalb der

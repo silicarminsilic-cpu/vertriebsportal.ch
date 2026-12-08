@@ -101,6 +101,9 @@ router.post('/register', authLimiter, async (req, res, next) => {
     if (password.length < 8) {
       return res.status(400).json({ error: 'Das Passwort muss mindestens 8 Zeichen lang sein.' });
     }
+    if (req.body.acceptTerms !== true) {
+      return res.status(400).json({ error: 'Bitte bestätige die Rechtlichen Hinweise und die Datenschutzerklärung.' });
+    }
 
     const existing = await db.query('SELECT id FROM users WHERE email = $1', [email]);
     if (existing.rows[0]) {
@@ -109,7 +112,7 @@ router.post('/register', authLimiter, async (req, res, next) => {
 
     const passwordHash = await bcrypt.hash(password, 12);
     const inserted = await db.query(
-      'INSERT INTO users (name, company, email, password_hash) VALUES ($1, $2, $3, $4) RETURNING *',
+      "INSERT INTO users (name, company, email, password_hash, terms_accepted_at, terms_version) VALUES ($1, $2, $3, $4, now(), '2026-11') RETURNING *",
       [name, company, email, passwordHash]
     );
     const user = inserted.rows[0];

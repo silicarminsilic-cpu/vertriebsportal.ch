@@ -580,7 +580,7 @@
   }
   @media (max-width:640px){.promo-banner{flex-wrap:wrap;}}
 
-  /* ---------- Shop grid (Leads / Kampagnen / Services) ---------- */
+  /* ---------- Shop grid (Pakete / Kampagnen / Services) ---------- */
   .shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
   @media (max-width:1100px){.shop-grid{grid-template-columns:repeat(2,1fr);}}
   .shop-card{
@@ -804,6 +804,13 @@
     .topbar-actions .btn{padding:9px 11px;}
     .pipe-col{flex-basis:238px;}
   }
+.terms-row{display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px;font-size:12.5px;line-height:1.45;color:var(--gray-600,#566879);cursor:pointer;text-align:left}
+.terms-row input{width:16px;height:16px;margin-top:2px;flex:none;accent-color:#0e5aa8}
+.terms-row a{color:#0e5aa8;text-decoration:underline}
+.pkg-card .pkg-list{list-style:none;margin:10px 0 12px;padding:0;font-size:12.5px;color:var(--gray-600,#566879)}
+.pkg-card .pkg-list li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--gray-100,#eef2f6)}
+.pkg-card select{width:100%;margin:0 0 10px;padding:9px 10px;border:1px solid var(--gray-200,#d9e2ec);border-radius:10px;font-size:13px;background:#fff}
+.pkg-new{font-size:12px;color:var(--green-fg,#1f7a4d);font-weight:600;margin:-4px 0 10px}
 </style>
 </head>
 <body>
@@ -838,25 +845,18 @@
         <svg viewBox="0 0 620 140" xmlns="http://www.w3.org/2000/svg">
           <line x1="40" y1="128" x2="600" y2="128" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
           <path d="M60 106 C130 98,160 88,233 82 C300 76,340 64,406 56 C470 48,520 40,579 32" fill="none" stroke="#6699ea" stroke-width="1.6" stroke-dasharray="1 6" stroke-linecap="round" opacity=".55"/>
-          <text x="60" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#eaf3fc">184</text>
           <circle cx="60" cy="106" r="5" fill="#4b94e3"/>
-          <text x="60" y="124" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#7d9cc4">Leads</text>
-
-          <text x="233" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#eaf3fc">96</text>
+          <text x="60" y="124" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#7d9cc4">Website</text>
           <circle cx="233" cy="82" r="6" fill="#3878c4"/>
-          <text x="233" y="124" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#7d9cc4">Qualifiziert</text>
-
-          <text x="406" y="42" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#eaf3fc">41</text>
+          <text x="233" y="124" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#7d9cc4">Kampagne</text>
           <circle cx="406" cy="56" r="7.5" fill="#6699ea"/>
-          <text x="406" y="124" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#7d9cc4">Termin</text>
-
-          <text x="579" y="16" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#ffffff">18</text>
+          <text x="406" y="124" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" fill="#7d9cc4">Anfrage</text>
           <circle cx="579" cy="32" r="4" fill="#ffffff"/>
           <circle cx="579" cy="32" r="9" fill="none" stroke="#8fbdf0" stroke-width="1.4" opacity=".8">
             <animate attributeName="r" values="9;17;9" dur="2.6s" repeatCount="indefinite"/>
             <animate attributeName="opacity" values=".8;0;.8" dur="2.6s" repeatCount="indefinite"/>
           </circle>
-          <text x="579" y="124" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="600" fill="#eaf3fc">Abschluss</text>
+          <text x="579" y="124" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="600" fill="#eaf3fc">Auftrag</text>
         </svg>
       </div>
 
@@ -928,6 +928,7 @@
           <label>Passwort bestätigen</label>
           <input type="password" id="reg-pass2" placeholder="••••••••••">
         </div>
+        <label class="terms-row"><input type="checkbox" id="reg-terms"><span>Ich akzeptiere die <a href="/#rechtliches" target="_blank" rel="noopener">Rechtlichen Hinweise</a> und habe die <a href="/#datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen.</span></label>
         <button type="submit" class="btn-primary">Konto erstellen</button>
       </form>
       <div class="login-foot">Bereits registriert? <button class="link-btn" id="go-login">Jetzt einloggen</button></div>
@@ -963,7 +964,7 @@
       <button class="nav-item" data-page="neuer-auftrag" data-ic="plus"> Neuer Auftrag</button>
       <button class="nav-item" data-page="meine-auftraege" data-ic="clipboard"> Meine Aufträge</button>
       <div class="nav-divider"></div>
-      <button class="nav-item" data-page="leads-kaufen" data-ic="cart"> Leads kaufen</button>
+      <button class="nav-item" data-page="pakete" data-ic="target"> Pakete</button>
       <button class="nav-item" data-page="kampagnen-kaufen" data-ic="megaphone"> Kampagnen kaufen</button>
       <button class="nav-item" data-page="vorlagen" data-ic="folder"> Vorlagen</button>
       <button class="nav-item" data-page="marketingservices" data-ic="briefcase"> Marketingservices</button>
@@ -1070,6 +1071,12 @@ const TYPKUNDEN = [
   {id:"Sonstige", code:"SO", sub:"Andere Zielgruppen"},
 ];
 const BRANCHEN = [
+  {id:"Handwerk", code:"HW", sub:"Schreiner, Maler, Elektriker, Sanitär"},
+  {id:"Coiffeur & Barbershop", code:"CB", sub:"Salon, Barber, Hair Studio"},
+  {id:"Café & Gastronomie", code:"CG", sub:"Café, Bistro, Restaurant"},
+  {id:"Kosmetikstudio", code:"KS", sub:"Kosmetik, Nails, Wimpern"},
+  {id:"Autohaus & Garage", code:"AG", sub:"Occasionen, Werkstatt, Reifen"},
+  {id:"Dienstleister", code:"DL", sub:"Treuhand, Reinigung, IT, Coaching"},
   {id:"Versicherungen", code:"VS", sub:"Krankenkasse, BVG, Sach etc."},
   {id:"Finanzen & Bank", code:"FB", sub:"Kredite, Hypotheken, Anlagen"},
   {id:"Immobilien", code:"IM", sub:"Verkauf, Vermietung, Bewertung"},
@@ -1079,21 +1086,19 @@ const BRANCHEN = [
 ];
 
 /* =====================================================================
-   MARKTPLATZ — Leads / Kampagnen / Services / Termine
+   MARKTPLATZ — Pakete / Kampagnen / Services / Termine
 ===================================================================== */
-const LEAD_PRODUCTS = [
-  {id:'lp1', branche:'Versicherungen', typkunde:'Privatkunden', name:'Krankenkassen-Leads', price:35, minQty:10, desc:'Frisch generierte, geprüfte Anfragen von Privatpersonen zum Krankenkassenwechsel.'},
-  {id:'lp2', branche:'Finanzen & Bank', typkunde:'Privatkunden', name:'Hypotheken-Leads', price:55, minQty:10, desc:'Qualifizierte Interessenten für Hypothekenberatung und Finanzierung.'},
-  {id:'lp3', branche:'Immobilien', typkunde:'Immobilienkäufer', name:'Immobilien-Käufer-Leads', price:60, minQty:5, desc:'Kontaktdaten von aktiven Kauf- und Mietinteressenten.'},
-  {id:'lp4', branche:'Edelmetalle', typkunde:'Investoren', name:'Edelmetall-Investment-Leads', price:70, minQty:5, desc:'Investoren mit konkretem Interesse an Gold- und Silberanlagen.'},
-  {id:'lp5', branche:'Krypto', typkunde:'Unternehmer', name:'Krypto-Trading-Leads', price:65, minQty:5, desc:'Trading-affine Interessenten für Krypto-Investmentprodukte.'},
-  {id:'lp6', branche:'Versicherungen', typkunde:'Unternehmer', name:'KMU-Versicherungs-Leads', price:80, minQty:5, desc:'Geschäftsführer mit konkretem Bedarf an Betriebsversicherungen.'},
+const PACKAGES = [
+  {id:'pk1', name:'Online-Start', price:1240, desc:'Für alle, die endlich eine gute Website wollen.', items:[['Website-Vorlage für deine Branche',790],['Grafikdesign-Paket',450]]},
+  {id:'pk2', name:'Sichtbar in der Region', price:1970, hi:true, desc:'Website plus Werbung, die Kunden in deiner Umgebung erreicht.', items:[['Website-Vorlage für deine Branche',790],['Grafikdesign-Paket',450],['Google Ads Setup',390],['Social Media Ads Setup',340]]},
+  {id:'pk3', name:'Komplett 2027', price:3650, desc:'Für ein Jahr mit Plan: Website, SEO und 8 Wochen Kampagne.', items:[['Website-Vorlage für deine Branche',790],['Grafikdesign-Paket',450],['SEO-Check & Optimierung',520],['Wachstums-Kampagne, 8 Wochen',1890]]},
 ];
+const PACKAGE_BRANCHEN = ['Handwerk','Coiffeur und Barbershop','Cafés und Gastronomie','Kosmetikstudio','Autohaus und Occasionen','Autogarage','Agentur','Dienstleister','Praxis','Immobilien','Versicherung und Finanzen','Andere Branche'];
 
 const CAMPAIGN_PRODUCTS = [
-  {id:'cp1', name:'Starter-Kampagne', price:890, duration:'4 Wochen Laufzeit', leads:'ca. 25–40 Leads', desc:'Idealer Einstieg: Landingpage, Social-Media-Ads und Basis-Tracking.'},
-  {id:'cp2', name:'Wachstums-Kampagne', price:1890, duration:'8 Wochen Laufzeit', leads:'ca. 60–100 Leads', desc:'Mehrkanal-Kampagne mit Google- und Social-Ads sowie E-Mail-Funnel.'},
-  {id:'cp3', name:'Premium-Kampagne', price:3490, duration:'12 Wochen Laufzeit', leads:'120+ Leads', desc:'Volle Betreuung inkl. Grafik, Content, Retargeting und persönlichem Kampagnen-Manager.'},
+  {id:'cp1', name:'Starter-Kampagne', price:890, duration:'4 Wochen Laufzeit', incl:'Landingpage, Social-Media-Ads, Basis-Tracking', desc:'Idealer Einstieg: Landingpage, Social-Media-Ads und Basis-Tracking.'},
+  {id:'cp2', name:'Wachstums-Kampagne', price:1890, duration:'8 Wochen Laufzeit', incl:'Google Ads, Social Ads, E-Mail-Funnel', desc:'Mehrkanal-Kampagne mit Google- und Social-Ads sowie E-Mail-Funnel.'},
+  {id:'cp3', name:'Premium-Kampagne', price:3490, duration:'12 Wochen Laufzeit', incl:'Volle Betreuung, Grafik, Content, Retargeting', desc:'Volle Betreuung inkl. Grafik, Content, Retargeting und persönlichem Kampagnen-Manager.'},
 ];
 
 const BRANCHE_STYLE = {
@@ -1158,8 +1163,8 @@ async function loadOrders(){
     orders = apiOrders.map(apiOrderToLocal);
   }catch(e){ console.warn('Aufträge konnten nicht geladen werden', e); orders = []; }
 }
-async function createOrder(items, billing){
-  const { order, emailSent } = await api('/orders', {method:'POST', body:{items, billing}});
+async function createOrder(items, billing, acceptTerms){
+  const { order, emailSent } = await api('/orders', {method:'POST', body:{items, billing, acceptTerms: acceptTerms === true}});
   await loadOrders();
   return { order, emailSent };
 }
@@ -1167,7 +1172,7 @@ async function createOrder(items, billing){
 /* =====================================================================
    WARENKORB
 ===================================================================== */
-function cartKey(category, productId){ return category+':'+productId; }
+function cartKey(category, productId, variant){ return category+':'+productId+(variant?':'+variant:''); }
 function loadCart(){
   try{
     const raw = localStorage.getItem('vertriebsportal:cart');
@@ -1183,12 +1188,12 @@ function clearCart(){
 }
 function cartCount(){ return cart.reduce((s,c)=>s+c.quantity,0); }
 function cartTotal(){ return cart.reduce((s,c)=>s+c.unitPrice*c.quantity,0); }
-function addToCart(category, productId, title, unitPrice, unit, quantity, minQty){
+function addToCart(category, productId, title, unitPrice, unit, quantity, minQty, variant){
   quantity = Math.max(minQty||1, quantity||1);
-  const key = cartKey(category, productId);
+  const key = cartKey(category, productId, variant);
   const existing = cart.find(c=>c.key===key);
   if(existing){ existing.quantity += quantity; }
-  else{ cart.push({key, category, productId, title, unitPrice, unit, quantity, minQty: minQty||1}); }
+  else{ cart.push({key, category, productId, title, unitPrice, unit, quantity, minQty: minQty||1, variant: variant||''}); }
   saveCart();
   updateCartBadge();
   showToast(`${title} in den Warenkorb gelegt`);
@@ -1221,11 +1226,13 @@ async function checkoutCart(){
     showToast('Bitte Adresse (Strasse, PLZ, Ort) und Handynummer angeben.');
     return;
   }
+  const cTerms = document.getElementById('cart-terms');
+  if(!cTerms || !cTerms.checked){ showToast('Bitte bestätige die Rechtlichen Hinweise und die Datenschutzerklärung.'); return; }
   const btn = document.getElementById('checkout-btn');
   if(btn){ btn.disabled = true; btn.textContent = 'Wird bestellt…'; }
   try{
-    const items = cart.map(c=>({category:c.category, productId:c.productId, quantity:c.quantity}));
-    const { order } = await createOrder(items, billing);
+    const items = cart.map(c=>({category:c.category, productId:c.productId, quantity:c.quantity, variant:c.variant||''}));
+    const { order } = await createOrder(items, billing, true);
     userProfile = { ...userProfile, ...billing };
     clearCart();
     updateCartBadge();
@@ -1427,9 +1434,14 @@ document.getElementById('register-form').addEventListener('submit', async functi
     err.style.display = 'block';
     return;
   }
+  if(!document.getElementById('reg-terms').checked){
+    err.textContent = 'Bitte bestätige die Rechtlichen Hinweise und die Datenschutzerklärung.';
+    err.style.display = 'block';
+    return;
+  }
   err.style.display = 'none';
   try{
-    const { user } = await api('/auth/register', {method:'POST', body:{name, company, email, password:pass}});
+    const { user } = await api('/auth/register', {method:'POST', body:{name, company, email, password:pass, acceptTerms:true}});
     applyUserToProfile(user);
     orders = []; appointments = [];
     await enterApp();
@@ -1463,7 +1475,7 @@ const PAGE_META = {
   "dashboard": {title:"Dashboard", sub:"Willkommen bei vertriebsportal.ch"},
   "neuer-auftrag": {title:"Auftrag erstellen", sub:"Dein Überblick – und dein individueller Auftrag in wenigen Schritten"},
   "meine-auftraege": {title:"Meine Aufträge", sub:"Alle deine laufenden und abgeschlossenen Aufträge"},
-  "leads-kaufen": {title:"Leads kaufen", sub:"Qualifizierte Leads direkt nach Branche bestellen"},
+  "pakete": {title:"Pakete", sub:"Website, Grafiken und Werbung kombiniert zum Festpreis"},
   "kampagnen-kaufen": {title:"Kampagnen kaufen", sub:"Fertige Kampagnen-Pakete und Landingpages direkt buchen"},
   "vorlagen": {title:"Vorlagen", sub:"Fertige Beispiele je Branche – startklar als Basis für deinen Auftrag"},
   "marketingservices": {title:"Marketingservices", sub:"Zusätzliche Marketingleistungen dazubuchen"},
@@ -1483,6 +1495,7 @@ document.getElementById('topbar-new-btn').addEventListener('click', ()=> navigat
 function navigate(page, opts){
   opts = opts || {};
   if(page === 'admin' && !userProfile.isAdmin) page = 'dashboard';
+  if(page === 'leads-kaufen') page = 'pakete';
   currentPage = page;
   if(page === 'neuer-auftrag'){
     if(opts.preserveWizard){ auftragTab = 'wizard'; }
@@ -1511,7 +1524,7 @@ function render(){
   if(currentPage === 'dashboard') c.innerHTML = renderDashboard();
   else if(currentPage === 'neuer-auftrag') c.innerHTML = renderNeuerAuftragPage();
   else if(currentPage === 'meine-auftraege') c.innerHTML = renderOrdersTable('Alle');
-  else if(currentPage === 'leads-kaufen') c.innerHTML = renderLeadsKaufen();
+  else if(currentPage === 'pakete') c.innerHTML = renderPakete();
   else if(currentPage === 'kampagnen-kaufen') c.innerHTML = renderKampagnenKaufen();
   else if(currentPage === 'vorlagen') c.innerHTML = renderVorlagen();
   else if(currentPage === 'marketingservices') c.innerHTML = renderServices();
@@ -1562,12 +1575,12 @@ function renderDashboard(){
   ${firstOrderBanner(true)}
   <div class="portal-hero">
     <div class="portal-hero-copy">
-      <div class="portal-hero-eyebrow"><span class="live-dot"></span>Vertriebsportal für geprüfte Leads &amp; Kampagnen</div>
-      <h1>Mehr qualifizierte Kunden – ohne Umwege.</h1>
-      <p>vertriebsportal.ch verbindet dich mit geprüften Leads, startklaren Kampagnen, Landingpages und Marketingservices – alles an einem Ort, alles direkt buchbar.</p>
+      <div class="portal-hero-eyebrow"><span class="live-dot"></span>Websites, Kampagnen und Grafiken für dein Geschäft</div>
+      <h1>Mehr Sichtbarkeit für dein Geschäft – ohne Umwege.</h1>
+      <p>vertriebsportal.ch liefert dir fertige Websites, Kampagnen, Grafiken und Marketingservices – alles an einem Ort, zum Festpreis bestellbar.</p>
       <div class="portal-hero-ctas">
         <button class="btn btn-blue" data-nav="neuer-auftrag">${icSvg('plus',14)} Auftrag erstellen</button>
-        <button class="btn btn-outline" data-nav="leads-kaufen">Leads entdecken</button>
+        <button class="btn btn-outline" data-nav="pakete">Pakete ansehen</button>
       </div>
     </div>
     <div class="portal-hero-visual">
@@ -1591,10 +1604,10 @@ function renderDashboard(){
     <p>Vier Bausteine – einzeln oder kombiniert buchbar.</p>
   </div>
   <div class="offer-grid">
-    <div class="offer-card" data-nav="leads-kaufen">
-      <div class="offer-ic" style="background:var(--blue-bg);color:var(--blue-fg);">${icSvg('cart',17)}</div>
-      <div class="offer-title">Leads kaufen</div>
-      <div class="offer-desc">Qualifizierte Anfragen direkt nach Branche und Zielgruppe bestellen.</div>
+    <div class="offer-card" data-nav="pakete">
+      <div class="offer-ic" style="background:var(--blue-bg);color:var(--blue-fg);">${icSvg('target',17)}</div>
+      <div class="offer-title">Pakete</div>
+      <div class="offer-desc">Website, Grafiken und Werbung kombiniert zum Festpreis.</div>
       <span class="offer-link">Ansehen →</span>
     </div>
     <div class="offer-card" data-nav="kampagnen-kaufen">
@@ -1629,7 +1642,7 @@ function renderDashboard(){
       </div>
       <div class="howit-item">
         <div class="howit-num">2</div>
-        <div class="howit-text"><h4>Passende Angebote erhalten</h4><p>Wir zeigen dir sofort passende Leads, Kampagnen und Vorlagen.</p></div>
+        <div class="howit-text"><h4>Passende Angebote erhalten</h4><p>Wir zeigen dir sofort passende Pakete, Kampagnen und Vorlagen.</p></div>
       </div>
       <div class="howit-item">
         <div class="howit-num">3</div>
@@ -1657,7 +1670,7 @@ function renderDashboard(){
     </svg>
     <div class="about-copy">
       <h3>vertriebsportal.ch</h3>
-      <p>vertriebsportal.ch ist ein Angebot der Esche Consulting GmbH mit Sitz in Vaduz, Liechtenstein. Wir unterstützen Vertriebsteams dabei, qualifizierte Leads zu gewinnen, Kampagnen umzusetzen und den gesamten Vertriebsprozess an einem Ort zu steuern – persönlich betreut, direkt buchbar.</p>
+      <p>vertriebsportal.ch ist ein Angebot der Esche Consulting GmbH mit Sitz in Vaduz, Liechtenstein. Wir unterstützen KMU mit fertigen Websites, Kampagnen und Grafiken dabei, sichtbarer zu werden und Anfragen zu gewinnen – persönlich betreut, direkt buchbar.</p>
       <div class="about-meta">
         Esche Consulting GmbH · Städtle 35 · 9490 Vaduz · Fürstentum Liechtenstein<br>
         <a data-nav="support">Mehr über uns &amp; Kontakt →</a>
@@ -1681,20 +1694,20 @@ function focusPanel(){
 
 function recommendationsBlock(){
   const br = userProfile.branche;
-  const lead = LEAD_PRODUCTS.find(p=>p.branche===br) || LEAD_PRODUCTS[0];
+  const pk = PACKAGES[1];
   const tmpl = VORLAGEN_TEMPLATES.find(v=>v.branche===br) || VORLAGEN_TEMPLATES[0];
   const lp = LANDINGPAGE_PRODUCTS.find(p=>p.branche===br) || LANDINGPAGE_PRODUCTS[0];
   return `<div class="panel" style="margin-top:10px;">
     <div class="panel-head">
       <h3>Empfohlen für ${escapeHtml(br)}</h3>
-      <a class="link-btn" data-nav="leads-kaufen" style="font-size:12.5px;">Alles ansehen →</a>
+      <a class="link-btn" data-nav="pakete" style="font-size:12.5px;">Alles ansehen →</a>
     </div>
     <div class="reco-grid">
       <div class="reco-card">
-        <div class="reco-kicker">${icSvg('cart',12)} Leads</div>
-        <div class="reco-title">${escapeHtml(lead.name)}</div>
-        <div class="reco-sub">ab CHF ${lead.price} / Lead · min. ${lead.minQty} Stk.</div>
-        <button class="btn btn-outline" data-nav="leads-kaufen" style="width:100%;justify-content:center;margin-top:11px;">Ansehen</button>
+        <div class="reco-kicker">${icSvg('target',12)} Paket</div>
+        <div class="reco-title">${escapeHtml(pk.name)}</div>
+        <div class="reco-sub">CHF ${fmtMoney(pk.price)} · Website und Werbung</div>
+        <button class="btn btn-outline" data-nav="pakete" style="width:100%;justify-content:center;margin-top:11px;">Ansehen</button>
       </div>
       <div class="reco-card">
         <div class="reco-kicker">${icSvg('pipeline',12)} Landingpage</div>
@@ -1715,8 +1728,8 @@ function recommendationsBlock(){
 function renderAuftragHub(){
   const aktive = orders.filter(o=>o.status!=='Abgeschlossen').length;
   const umsetzung = countByStatus('In Umsetzung');
-  const abgeschlossen = countByStatus('Abgeschlossen') + 9;
-  const anfragenGesamt = 147 + Math.max(0, orders.length-5)*8;
+  const abgeschlossen = countByStatus('Abgeschlossen');
+  const bestellungenGesamt = orders.length;
   const recent = orders.slice(0,4);
 
   return `
@@ -1725,8 +1738,8 @@ function renderAuftragHub(){
   <div class="stat-grid" style="margin-top:${userProfile.branche?'14px':'0'};">
     ${statCard('users','var(--accent-tint)','var(--accent-dark)','Aktive Aufträge',aktive,'In Bearbeitung', true)}
     ${statCard('clock','var(--amber-bg)','var(--amber-fg)','In Umsetzung',umsetzung,'Kampagnen laufen', true)}
-    ${statCard('checkcircle','var(--green-bg)','var(--green-fg)','Abgeschlossen',abgeschlossen,'Erfolgreich umgesetzt', true)}
-    ${statCard('inbox','var(--violet-bg)','var(--violet-fg)','Anfragen gesamt',anfragenGesamt,'Letzte 12 Monate', true)}
+    ${statCard('checkcircle','var(--green-bg)','var(--green-fg)','Abgeschlossen',abgeschlossen,'Umgesetzt', true)}
+    ${statCard('inbox','var(--violet-bg)','var(--violet-fg)','Bestellungen gesamt',bestellungenGesamt,'Seit Kontoeröffnung', true)}
   </div>
 
   <div class="grid-2" style="margin-top:14px;">
@@ -1741,9 +1754,9 @@ function renderAuftragHub(){
     <div class="panel">
       <div class="panel-head"><h3>Schnell starten</h3></div>
       <div class="panel-body">
-        <div class="quick-row" data-nav="leads-kaufen">
-          <div class="quick-ic">${icSvg('cart',16)}</div>
-          <div><div class="name">Leads kaufen</div><div class="sub">Qualifizierte Leads direkt bestellen</div></div>
+        <div class="quick-row" data-nav="pakete">
+          <div class="quick-ic">${icSvg('target',16)}</div>
+          <div><div class="name">Pakete</div><div class="sub">Website und Werbung zum Festpreis</div></div>
         </div>
         <div class="quick-row" data-nav="kampagnen-kaufen">
           <div class="quick-ic">${icSvg('megaphone',16)}</div>
@@ -1893,8 +1906,8 @@ function wizardStep2(){
     <h4>3. Kampagne & Ziele</h4>
     <p class="desc">Was möchtest du erreichen?</p>
     <div class="form-grid">
-      ${selectField('w-ziel','Kampagnenziel', ["Qualifizierte Anfragen / Leads","Markenbekanntheit","Terminvereinbarungen","Direktverkauf"], wizardData.ziel)}
-      ${selectField('w-anzahl','Gewünschte Anzahl Leads', ["10 – 25","25 – 50","50 – 100","100+"], wizardData.anzahl)}
+      ${selectField('w-ziel','Ziel', ["Mehr Anfragen","Mehr Terminbuchungen","Mehr Bekanntheit","Mehr Verkäufe"], wizardData.ziel)}
+      ${selectField('w-anzahl','Gewünschter Umfang', ["Landingpage","Website mit mehreren Seiten","Kampagne","Website und Kampagne","Grafiken und Content"], wizardData.anzahl)}
     </div>
     <div class="form-grid">
       ${selectField('w-zeitraum','Zeitraum', ["1 Monat","3 Monate","6 Monate","Laufend"], wizardData.zeitraum)}
@@ -1943,8 +1956,8 @@ function wizardStep4(){
     </div>
     <div class="review-box">
       <div class="rb-title">Kampagne & Ziele</div>
-      <div class="review-line"><span>Kampagnenziel</span><span>${wizardData.ziel || '–'}</span></div>
-      <div class="review-line"><span>Anzahl Leads</span><span>${wizardData.anzahl || '–'}</span></div>
+      <div class="review-line"><span>Ziel</span><span>${wizardData.ziel || '–'}</span></div>
+      <div class="review-line"><span>Umfang</span><span>${wizardData.anzahl || '–'}</span></div>
       <div class="review-line"><span>Zeitraum</span><span>${wizardData.zeitraum || '–'}</span></div>
       <div class="review-line"><span>Zusatzleistungen</span><span>${wizardData.zusatz.length ? wizardData.zusatz.join(', ') : '–'}</span></div>
     </div>
@@ -1961,6 +1974,7 @@ function wizardStep4(){
       <div class="review-line"><span>Adresse</span><span>${wizardData.billing ? escapeHtml(`${wizardData.billing.street}, ${wizardData.billing.zip} ${wizardData.billing.city}`) : '–'}</span></div>
       <div class="review-line"><span>Handynummer</span><span>${wizardData.billing ? escapeHtml(wizardData.billing.phone) : '–'}</span></div>
     </div>
+    <label class="terms-row" style="margin-top:14px;"><input type="checkbox" id="w-terms"><span>Ich bestelle verbindlich und akzeptiere die <a href="/#rechtliches" target="_blank" rel="noopener">Rechtlichen Hinweise</a> sowie die <a href="/#datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span></label>
   `;
 }
 
@@ -1997,9 +2011,11 @@ function validateStep(){
 
 async function submitOrder(){
   const wizNext = document.getElementById('wiz-next');
+  const wTerms = document.getElementById('w-terms');
+  if(!wTerms || !wTerms.checked){ showToast('Bitte bestätige die Rechtlichen Hinweise und die Datenschutzerklärung.'); return; }
   if(wizNext){ wizNext.disabled = true; wizNext.textContent = 'Wird gesendet…'; }
   try{
-    const { order } = await createOrder([{ category:'individuell', ...wizardData }], wizardData.billing);
+    const { order } = await createOrder([{ category:'individuell', ...wizardData }], wizardData.billing, true);
     userProfile = { ...userProfile, ...wizardData.billing };
     const discountNote = order && order.discountAmount > 0 ? ` – ${order.discountPercent}% Neukundenrabatt (−CHF ${fmtMoney(order.discountAmount)}) wurde abgezogen` : '';
     showToast(`Angebot & Rechnung wurden an ${userProfile.email} gesendet${discountNote}`);
@@ -2014,13 +2030,13 @@ async function submitOrder(){
 /* =====================================================================
    MARKTPLATZ — IN DEN WARENKORB LEGEN
 ===================================================================== */
-function buyLead(productId){
-  const p = LEAD_PRODUCTS.find(x=>x.id===productId);
+function buyPackage(productId){
+  const p = PACKAGES.find(x=>x.id===productId);
   if(!p) return;
-  const qtyInput = document.getElementById('qty-'+productId);
-  const qty = parseInt(qtyInput ? qtyInput.value : p.minQty, 10);
-  if(isNaN(qty) || qty < p.minQty){ showToast(`Mindestbestellmenge: ${p.minQty} Leads`); return; }
-  addToCart('lead', productId, p.name, p.price, 'Lead', qty, p.minQty);
+  const sel = document.getElementById('pkg-branche-'+productId);
+  const branche = sel ? sel.value : '';
+  if(!branche){ showToast('Bitte wähle zuerst deine Branche.'); return; }
+  addToCart('paket', productId, `Paket «${p.name}» – ${branche}`, p.price, 'Pauschal', 1, 1, branche);
 }
 
 function buyCampaign(productId){
@@ -2113,7 +2129,7 @@ function renderOrdersTable(defaultTab){
 ===================================================================== */
 const VORLAGEN_TEMPLATES = [
   {t:"Krankenkassen-Wechsel", code:"VS", d:"Kompletter Funnel für Krankenkassen-Wechsel-Anfragen, startklar in 48h.", typkunde:"Privatkunden", branche:"Versicherungen", price:890, headline:"Bis zu 30% sparen beim Krankenkassen-Wechsel", cta:"Jetzt vergleichen", slug:"krankenkassen"},
-  {t:"Hypotheken-Beratung", code:"FB", d:"Leads für Finanzierungs- und Hypothekenberatung inkl. Rechner.", typkunde:"Privatkunden", branche:"Finanzen & Bank", price:1290, headline:"Ihre Traumimmobilie – jetzt Zinsen sichern", cta:"Kostenlose Beratung", slug:"hypotheken"},
+  {t:"Hypotheken-Beratung", code:"FB", d:"Anfragen für Finanzierungs- und Hypothekenberatung inkl. Rechner.", typkunde:"Privatkunden", branche:"Finanzen & Bank", price:1290, headline:"Ihre Traumimmobilie – jetzt Zinsen sichern", cta:"Kostenlose Beratung", slug:"hypotheken"},
   {t:"Immobilien-Bewertung", code:"IM", d:"Anfragen von Verkaufsinteressenten generieren.", typkunde:"Immobilienkäufer", branche:"Immobilien", price:990, headline:"Was ist Ihre Immobilie wirklich wert?", cta:"Kostenlose Bewertung", slug:"immobilien"},
   {t:"Edelmetall-Investment", code:"EM", d:"Vertrauensbildender Funnel für Gold- und Silberanleger.", typkunde:"Investoren", branche:"Edelmetalle", price:1190, headline:"Vermögen sichern mit physischem Gold", cta:"Erstgespräch sichern", slug:"edelmetalle"},
   {t:"Krypto-Investment", code:"KR", d:"Zielgruppe: Unternehmer und Trading-Interessierte.", typkunde:"Unternehmer", branche:"Krypto", price:1490, headline:"Krypto-Trading auf professionellem Niveau", cta:"Account eröffnen", slug:"krypto"},
@@ -2156,7 +2172,7 @@ function renderVorlagen(){
   `;
 }
 
-/* ---------- Leads kaufen ---------- */
+/* ---------- Pakete ---------- */
 const FIRST_ORDER_DISCOUNT_PERCENT = 20;
 function isFirstOrderEligible(){ return orders.length === 0; }
 function firstOrderBanner(showCta){
@@ -2168,7 +2184,7 @@ function firstOrderBanner(showCta){
       <h4>${FIRST_ORDER_DISCOUNT_PERCENT}% Rabatt auf deine erste Bestellung!</h4>
       <p>Nur für Neukunden – wird automatisch im Warenkorb abgezogen. Jetzt zuschlagen und sparen!</p>
     </div>
-    ${showCta ? `<button class="promo-cta" data-nav="leads-kaufen">Jetzt sparen →</button>` : ''}
+    ${showCta ? `<button class="promo-cta" data-nav="pakete">Jetzt sparen →</button>` : ''}
   </div>`;
 }
 function cartMiniBar(){
@@ -2181,32 +2197,29 @@ function cartMiniBar(){
     <button class="link-btn" data-nav="warenkorb">Warenkorb ansehen →</button>
   </div>`;
 }
-function leadProductCard(p){
-  const st = brancheStyle(p.branche);
-  return `<div class="shop-card">
+function packageCard(p){
+  const eligible = isFirstOrderEligible();
+  const opts = PACKAGE_BRANCHEN.map(b=>`<option value="${escapeAttr(b)}">${escapeHtml(b)}</option>`).join('');
+  return `<div class="shop-card pkg-card"${p.hi?' style="box-shadow:0 0 0 2px var(--accent, #4b94e3);"':''}>
     <div class="shop-card-top">
-      <span class="tag" style="background:${st.bg};color:${st.fg};"><span class="tdot" style="background:${st.fg};"></span>${p.branche}</span>
-      <span class="price-tag">CHF ${p.price}<span class="price-unit">/Lead</span></span>
+      <span class="tag tag-blue"><span class="tdot"></span>${p.hi?'Empfehlung für 2027':'Paket'}</span>
+      <span class="price-tag">CHF ${fmtMoney(p.price)}</span>
     </div>
-    <div class="shop-card-title">${p.name}</div>
-    <div class="shop-card-desc">${p.desc}</div>
-    <div class="shop-card-foot">
-      <div class="qty-stepper">
-        <button type="button" class="qty-btn" data-qty-minus="${p.id}">−</button>
-        <input type="number" id="qty-${p.id}" value="${p.minQty}" min="${p.minQty}" readonly>
-        <button type="button" class="qty-btn" data-qty-plus="${p.id}">+</button>
-      </div>
-      <button class="btn btn-blue buy-lead-btn" data-id="${p.id}">${icSvg('cart',14)} In den Warenkorb</button>
-    </div>
-    <div class="shop-card-note">Mindestbestellmenge: ${p.minQty} Leads · Zielgruppe: ${p.typkunde}</div>
+    <div class="shop-card-title">${escapeHtml(p.name)}</div>
+    <div class="shop-card-desc">${escapeHtml(p.desc)}</div>
+    <ul class="pkg-list">${p.items.map(([n,pr])=>`<li><span>${escapeHtml(n)}</span><span>CHF ${fmtMoney(pr)}</span></li>`).join('')}</ul>
+    ${eligible ? `<div class="pkg-new">Als Neukunde CHF ${fmtMoney(Math.round(p.price*(100-FIRST_ORDER_DISCOUNT_PERCENT))/100)}</div>` : ''}
+    <select id="pkg-branche-${p.id}" aria-label="Branche wählen"><option value="">Deine Branche wählen</option>${opts}</select>
+    <button class="btn btn-blue buy-package-btn" style="width:100%;justify-content:center;" data-id="${p.id}">${icSvg('cart',14)} Paket in den Warenkorb</button>
   </div>`;
 }
-function renderLeadsKaufen(){
+function renderPakete(){
   return `
     ${cartMiniBar()}
     ${firstOrderBanner()}
-    <div class="section-label">Leads nach Branche kaufen</div>
-    <div class="shop-grid">${LEAD_PRODUCTS.map(leadProductCard).join('')}</div>
+    <div class="section-label">Pakete für deinen Start</div>
+    <div class="shop-grid">${PACKAGES.map(packageCard).join('')}</div>
+    <p style="color:var(--gray-500);font-size:12px;margin-top:12px;">Alle Preise in CHF zzgl. MWST. Werbebudgets bei Google oder Meta zahlst du direkt an die Plattform.</p>
   `;
 }
 
@@ -2219,7 +2232,7 @@ function campaignProductCard(p){
     </div>
     <div class="shop-card-title">${p.name}</div>
     <div class="shop-card-desc">${p.desc}</div>
-    <div class="shop-card-note" style="margin:0 0 12px;">${icSvg('target',13)} ${p.leads}</div>
+    <div class="shop-card-note" style="margin:0 0 12px;">${icSvg('check',13)} ${p.incl}</div>
     <button class="btn btn-blue buy-campaign-btn" style="width:100%;justify-content:center;" data-id="${p.id}">${icSvg('cart',14)} In den Warenkorb</button>
   </div>`;
 }
@@ -2311,8 +2324,8 @@ function renderWarenkorb(){
     return `<div class="placeholder">
       <div class="pic">${icSvg('cart',26)}</div>
       <h3>Dein Warenkorb ist leer</h3>
-      <p>Wähle Leads, Kampagnen, Landingpages oder Marketingservices aus und lege sie in den Warenkorb.</p>
-      <button class="btn btn-outline" data-nav="leads-kaufen">Leads entdecken</button>
+      <p>Wähle Pakete, Kampagnen, Landingpages oder Marketingservices aus und lege sie in den Warenkorb.</p>
+      <button class="btn btn-outline" data-nav="pakete">Pakete ansehen</button>
     </div>`;
   }
   const total = cartTotal();
@@ -2340,9 +2353,10 @@ function renderWarenkorb(){
         ${eligible ? `<div class="review-line" style="color:var(--green-fg);"><span>Neukundenrabatt (−${FIRST_ORDER_DISCOUNT_PERCENT}%)</span><span>−CHF ${fmtMoney(discountAmount)}</span></div>
         <div class="review-line" style="font-weight:700;"><span>Total</span><span>CHF ${fmtMoney(netTotal)}</span></div>` : ''}
         <div class="review-line"><span>zzgl. MWST</span><span>wird auf Offerte/Rechnung ausgewiesen</span></div>
-        <button class="btn btn-blue" id="checkout-btn" style="width:100%;justify-content:center;margin-top:14px;">${icSvg('check',14)} Verbindlich bestellen</button>
+        <label class="terms-row" style="margin-top:14px;"><input type="checkbox" id="cart-terms"><span>Ich akzeptiere die <a href="/#rechtliches" target="_blank" rel="noopener">Rechtlichen Hinweise</a> und habe die <a href="/#datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen.</span></label>
+        <button class="btn btn-blue" id="checkout-btn" style="width:100%;justify-content:center;margin-top:4px;">${icSvg('check',14)} Verbindlich bestellen</button>
         <button class="btn btn-outline" id="clear-cart-btn" style="width:100%;justify-content:center;margin-top:9px;">Warenkorb leeren</button>
-        <p style="font-size:11.5px;color:var(--gray-500);margin:12px 0 0;">Mit dem Klick auf "Verbindlich bestellen" bestellst du die oben aufgeführten Leistungen verbindlich. Du erhältst Offerte &amp; Rechnung per E-Mail; bestellte Leads werden separat für dich zusammengestellt und in "Meine Aufträge" bereitgestellt.</p>
+        <p style="font-size:11.5px;color:var(--gray-500);margin:12px 0 0;">Mit dem Klick auf "Verbindlich bestellen" bestellst du die oben aufgeführten Leistungen verbindlich. Du erhältst Offerte &amp; Rechnung per E-Mail und siehst den Stand unter "Meine Aufträge".</p>
       </div>
     </div>
   `;
@@ -2443,7 +2457,7 @@ function renderProfil(){
     <p style="color:var(--gray-500);font-size:12.5px;margin:-4px 0 14px;">Wird bei jeder Bestellung für Offerte &amp; Rechnung verwendet und dort vorausgefüllt.</p>
     ${billingFormHtml('profile')}
     <div class="section-label" style="margin-top:22px;">Vertriebsprofil</div>
-    <p style="color:var(--gray-500);font-size:12.5px;margin:-4px 0 14px;">Bestimmt, welche Leads, Kampagnen und Vorlagen dir im Dashboard empfohlen werden.</p>
+    <p style="color:var(--gray-500);font-size:12.5px;margin:-4px 0 14px;">Bestimmt, welche Pakete, Kampagnen und Vorlagen dir im Dashboard empfohlen werden.</p>
     <div class="form-grid">
       ${selectField('profile-branche','Branche', BRANCHEN.map(b=>b.id), userProfile.branche)}
       ${selectField('profile-typkunde','Zielgruppe', TYPKUNDEN.map(t=>t.id), userProfile.typkunde)}
@@ -2587,8 +2601,8 @@ function attachPageHandlers(){
     btn.addEventListener('click', ()=>{ currentTab = btn.dataset.tab; render(); });
   });
 
-  document.querySelectorAll('.buy-lead-btn').forEach(btn=>{
-    btn.addEventListener('click', ()=> buyLead(btn.dataset.id));
+  document.querySelectorAll('.buy-package-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> buyPackage(btn.dataset.id));
   });
   document.querySelectorAll('.buy-campaign-btn').forEach(btn=>{
     btn.addEventListener('click', ()=> buyCampaign(btn.dataset.id));
@@ -2620,8 +2634,7 @@ function attachPageHandlers(){
   document.querySelectorAll('[data-qty-minus]').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const id = btn.dataset.qtyMinus;
-      const p = LEAD_PRODUCTS.find(x=>x.id===id);
-      const min = p ? p.minQty : 1;
+      const min = 1;
       const input = document.getElementById('qty-'+id);
       if(input) input.value = Math.max(min, parseInt(input.value,10) - 1);
     });
