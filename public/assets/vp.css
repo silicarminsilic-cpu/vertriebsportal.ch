@@ -214,6 +214,7 @@ h3{font:600 1.35rem/1.2 var(--font-display);letter-spacing:-.02em;color:var(--in
 .ms-car span{display:block;color:var(--ms-mut);font-size:.88em}
 .ms-car b{display:block;margin-top:.2em;font:700 1.25em/1 var(--font-display);color:var(--ms-ink)}
 .ms-cafe .ms-pr{padding:.45em .2em}
+.ms-mal{--ms-a:#1d6fa5;--ms-a2:#e8f2fa;--ms-bg:#fbfdff}
 
 /* =====================================================================
    BRANCHEN: Karten drehen sich in 3D um und zeigen, was wir bauen.
