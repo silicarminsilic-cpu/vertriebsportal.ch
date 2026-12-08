@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Website erstellen lassen, Google Ads und Grafiken für KMU | vertriebsportal.ch</title>
-<meta name="description" content="Websites, Google Ads, Social Media Werbung und Grafiken für KMU in der Schweiz und Liechtenstein. Festpreise in CHF und 20% Rabatt auf die erste Bestellung.">
+<title>Webdesign und Marketing für KMU: Websites, Google Ads, Grafik | vertriebsportal.ch</title>
+<meta name="description" content="Fertige Websites für Handwerk, Coiffeur, Café, Kosmetik, Autohaus und Garage, dazu Google Ads, Social Media und Grafik. Festpreise in CHF, 20% für Neukunden.">
 <link rel="canonical" href="https://vertriebsportal.ch/">
 <meta name="theme-color" content="#f6faff">
 <meta property="og:type" content="website">
@@ -342,6 +342,8 @@ h3{font:600 1.35rem/1.2 var(--font-display);letter-spacing:-.02em;color:var(--in
 .dlg-in h3 + p{margin-top:6px}
 .dlg-date{color:var(--g-500);font-size:.9rem !important}
 .lnk{padding:0;border:0;background:none;color:var(--blue-dark);font:inherit;text-decoration:underline;text-underline-offset:3px}
+.ind-also{margin-top:22px;color:var(--g-600);font-size:15.5px}
+.ind-also a{color:var(--blue-dark);font-weight:600;text-underline-offset:3px}
 
 /* =====================================================================
    MINI-WEBSITES
@@ -420,6 +422,32 @@ h3{font:600 1.35rem/1.2 var(--font-display);letter-spacing:-.02em;color:var(--in
 .ms-chart-h b{padding:.25em .7em;border-radius:2em;background:rgba(47,211,154,.16);color:#2fd39a;font-size:.9em}
 .ms-card-chart .ms-art{margin-top:.2em}
 
+/* Neue Branchen-Vorlagen */
+.ms-hw{--ms-a:#9a5b1e;--ms-a2:#f8efe4;--ms-bg:#fffcf8}
+.ms-cb{--ms-a:#c9a46a;--ms-a2:rgba(201,164,106,.16);--ms-bg:#131313;--ms-ink:#f5efe6;--ms-mut:#b5ab9d;--ms-line:rgba(255,255,255,.1)}
+.ms-cb .ms-bar{background:#0b0b0b}.ms-cb .ms-url{background:#1d1d1d;color:#a59b8d}
+.ms-cb .ms-card{background:#1d1d1d;color:#f5efe6}.ms-cb .ms-card-h{color:#f5efe6}
+.ms-cb .ms-btn,.ms-cb .ms-navcta{color:#1a1206}
+.ms-cb .ms-h{font-family:var(--font-display);letter-spacing:-.04em}
+.ms-cafe{--ms-a:#8b5e3c;--ms-a2:#f6ece2;--ms-bg:#fffaf4}
+.ms-kos{--ms-a:#b5577a;--ms-a2:#fbeef3;--ms-bg:#fffafb}
+.ms-ah{--ms-a:#e0482d;--ms-a2:#fdece8}
+.ms-gar{--ms-a:#0e5aa8;--ms-a2:#eaf3fc}
+.ms-gal{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.ms-gal svg{width:100%;height:auto;border-radius:.5em;display:block}
+.ms-pr{display:flex;justify-content:space-between;gap:1em;padding:.62em .2em;border-bottom:1px solid var(--ms-line);font-weight:500}
+.ms-pr b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--ms-a)}
+.ms-slots{display:flex;gap:.45em;margin-top:.9em}
+.ms-slots i{flex:1;padding:.5em 0;border-radius:.5em;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--ms-line);text-align:center;font-style:normal;font-size:.9em}
+.ms-slots i.on{background:var(--ms-a);color:#1a1206;font-weight:600;box-shadow:none}
+.ms-dur{margin-left:auto;color:var(--ms-mut);font-size:.9em}
+.ms-car{display:grid;grid-template-columns:44% 1fr;gap:.8em;align-items:center;padding:.4em 0}
+.ms-car + .ms-car{border-top:1px solid var(--ms-line);padding-top:.7em;margin-top:.3em}
+.ms-car svg{width:100%;height:auto;display:block}
+.ms-car span{display:block;color:var(--ms-mut);font-size:.88em}
+.ms-car b{display:block;margin-top:.2em;font:700 1.25em/1 var(--font-display);color:var(--ms-ink)}
+.ms-cafe .ms-pr{padding:.45em .2em}
+
 /* =====================================================================
    FERTIGE WEBSITES: drehbares 3D-Karussell + Branchen-Wahl
 ===================================================================== */
@@ -494,6 +522,9 @@ h3{font:600 1.35rem/1.2 var(--font-display);letter-spacing:-.02em;color:var(--in
   .fp-prices{grid-template-columns:1fr}
   .ftab{height:42px;padding:0 15px 0 13px;font-size:14px}
 }
+.fp-main .more{display:inline-block;margin-top:18px;font-weight:600;color:var(--c);text-underline-offset:3px}
+.web-more{margin-top:22px;color:var(--g-600);font-size:15.5px}
+.web-more a{color:var(--blue-dark);text-underline-offset:3px}
 
 /* =====================================================================
    KAMPAGNEN: drei Pakete als aufsteigende Balken (wie das Logo)
@@ -1129,6 +1160,83 @@ body:has(dialog[open]){overflow:hidden}
 }
 
 /* =====================================================================
+   PAKETE, WARUM WIR, STARTKLAR 2027, VORSCHAU AUF BRANCHENSEITEN
+===================================================================== */
+.pk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px);align-items:stretch;perspective:1400px}
+.pk{
+  position:relative;display:flex;flex-direction:column;padding:30px 28px;border-radius:24px;background:#fff;
+  box-shadow:inset 0 0 0 1px var(--sky-300),0 30px 50px -40px rgba(11,36,78,.45);
+  transition:transform .5s var(--ease),box-shadow .4s;transform-style:preserve-3d;
+}
+.pk:hover{transform:translateY(-6px) rotateX(3deg);box-shadow:inset 0 0 0 1px var(--blue),0 44px 60px -40px rgba(11,36,78,.55)}
+.pk-hi{color:#d4e4f8;background:radial-gradient(90% 70% at 90% 0%,rgba(111,176,242,.45),transparent 60%),linear-gradient(150deg,#0e5aa8,#0b3b7a 55%,#081b3a);box-shadow:0 44px 70px -40px rgba(11,36,78,.8)}
+.pk-hi:hover{box-shadow:0 54px 80px -40px rgba(11,36,78,.9)}
+.pk-badge{position:absolute;top:-14px;left:28px;padding:7px 14px;border-radius:99px;background:var(--promo);color:#fff;font-size:13.5px;font-weight:600}
+.pk-name{font:700 1.55rem/1.15 var(--font-display);letter-spacing:-.025em;color:var(--ink-900)}
+.pk-hi .pk-name{color:#fff}
+.pk-for{margin-top:8px;color:var(--g-600)}
+.pk-hi .pk-for{color:#c6daf2}
+.pk-list{display:grid;gap:0;margin:22px 0 0}
+.pk-list li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--sky-300);font-size:15.5px}
+.pk-hi .pk-list li{border-color:rgba(255,255,255,.16)}
+.pk-list b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pk-sum{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:18px}
+.pk-sum span{font-weight:600}
+.pk-sum .price{font-size:2rem;color:var(--ink-900)}
+.pk-hi .pk-sum .price{color:#fff}
+.pk-new{margin:4px 0 20px;text-align:right;color:var(--green);font-weight:600;font-size:15px}
+.pk-hi .pk-new{color:#8ee3b3}
+.pk .btn{align-self:stretch;justify-content:center}
+.pk-hi .btn-primary{background:#fff;color:var(--blue-deep)}
+.pk-note{margin-top:20px;color:var(--g-600);font-size:14.5px}
+
+.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px) clamp(20px,3vw,40px)}
+.why-grid li{padding-top:20px;border-top:2px solid var(--ink-900)}
+.why-ico{display:grid;place-items:center;width:46px;height:46px;margin-bottom:14px;border-radius:14px;background:var(--sky-100);color:var(--blue-dark)}
+.why-ico .ico{width:24px;height:24px}
+.why-grid h3{font-size:1.22rem}
+.why-grid p{margin-top:8px;color:var(--g-600)}
+.why-honest{max-width:52em;margin-top:clamp(32px,5vw,52px);padding:20px 24px;border-radius:16px;background:var(--sky-100);color:var(--g-700)}
+
+.cta-kicker{margin-bottom:10px;color:#9cc7f3;font-weight:600}
+.cta-plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px;margin-top:22px;counter-reset:c}
+.cta-plan li{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.cta-plan b{display:block;color:#fff;font:600 1.05rem/1.2 var(--font-display)}
+.cta-plan span{display:block;margin-top:4px;font-size:14px;color:#c6daf2}
+
+/* Branchenseiten: Vorschau der Website-Vorlage in 3D */
+.ph-mock{perspective:1500px}
+.ph-mock-in{container-type:inline-size;transform:rotateY(-16deg) rotateX(6deg);transform-style:preserve-3d;transition:transform .8s var(--ease);animation:mockIn 1.2s var(--ease) backwards}
+.ph-mock:hover .ph-mock-in{transform:rotateY(-6deg) rotateX(2deg)}
+.ph-mock .ms{box-shadow:0 60px 80px -40px rgba(11,36,78,.55),0 0 0 1px rgba(11,36,78,.1)}
+.ph-mock-cap{margin-top:16px;text-align:center;color:var(--g-600);font-size:14px}
+@keyframes mockIn{from{opacity:0;transform:rotateY(-40deg) rotateX(14deg) translateY(30px)}}
+.ph-grid--mock{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+
+.year{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px;position:relative}
+.year::before{content:"";position:absolute;left:0;right:0;top:19px;height:2px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 30%,#fff))}
+.year li{position:relative;padding-top:52px}
+.year li::before{content:"";position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 6px var(--c)}
+.year b{display:block;color:var(--c);font:600 .95rem/1 var(--font-display);letter-spacing:.01em}
+.year h3{margin-top:8px;font-size:1.12rem}
+.year p{margin-top:6px;color:var(--g-600);font-size:.98rem}
+
+@media (max-width:960px){
+  .pk-grid,.why-grid{grid-template-columns:1fr 1fr}
+  .pk-hi{grid-column:1 / -1;order:-1}
+  .ph-grid--mock{grid-template-columns:1fr}
+  .ph-mock{order:2;max-width:640px}
+  .year{grid-template-columns:1fr 1fr}
+  .year::before{display:none}
+}
+@media (max-width:640px){
+  .pk-grid,.why-grid{grid-template-columns:1fr}
+  .cta-plan{grid-template-columns:1fr}
+  .ph-mock-in{transform:rotateY(-8deg) rotateX(4deg)}
+  .year{grid-template-columns:1fr}
+}
+
+/* =====================================================================
    BEWEGUNG
    Nur dort, wo sie etwas zeigt: die Balken wachsen, die Ebenen landen.
    Wer "weniger Bewegung" eingestellt hat, sieht alles sofort im Endzustand.
@@ -1192,6 +1300,13 @@ body:has(dialog[open]){overflow:hidden}
   <symbol id="i-video" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.6"/><path d="m10.4 9.4 4.6 2.6-4.6 2.6z"/></symbol>
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h5M9.5 15.5h5"/></symbol>
   <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3.5 5h2.4l2 10.2h9l1.8-7.2H7"/><circle cx="9.5" cy="19" r="1.2"/><circle cx="16.5" cy="19" r="1.2"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6.5" cy="6.5" r="2.8"/><circle cx="6.5" cy="17.5" r="2.8"/><path d="M8.6 8.4 20 18.5M8.6 15.6 20 5.5"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4.5 9.5h12v4.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 11h1.3a2.2 2.2 0 0 1 0 4.4h-1.6M8 3.5c-.8 1 .8 1.8 0 3M12 3.5c-.8 1 .8 1.8 0 3M4 21h14"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5c.7 4.2 2.3 5.8 6.5 6.5-4.2.7-5.8 2.3-6.5 6.5-.7-4.2-2.3-5.8-6.5-6.5 4.2-.7 5.8-2.3 6.5-6.5z"/><path d="M18.5 15.5c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8a1.5 1.5 0 0 1 0 2.1l-6.9 6.9a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8.2" cy="8.2" r="1.4"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 13.5h2M14 13.5h2M8 17h2"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12M12 8.5c-1.5-3-5-4-5.5-1.8-.4 1.9 3 1.8 5.5 1.8zM12 8.5c1.5-3 5-4 5.5-1.8.4 1.9-3 1.8-5.5 1.8z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19.5h16M6.5 16v-4M11 16V8.5M15.5 16v-6M20 16V5.5"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.3 18.6z"/><path d="M9.2 8.6c.2 2.6 2.4 4.9 5.2 5.4l1-1.2-1.6-.9-.7.6c-.9-.4-1.7-1.2-2.1-2.1l.6-.7-.9-1.6z"/></symbol>
   <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.2a3.8 3.8 0 0 0 4.9 4.9l-8.6 8.6a2 2 0 0 1-2.8-2.8l8.6-8.6"/><path d="M14.5 6.2 17 3.7l3.3 3.3-2.5 2.5"/></symbol>
   <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16.5V12l2-4.6c.3-.6.9-.9 1.5-.9h9c.6 0 1.2.3 1.5.9L20 12v4.5"/><path d="M3.5 12h17v4.5h-17z"/><path d="M6.5 16.5V19M17.5 16.5V19M7 14.3h.01M17 14.3h.01"/></symbol>
@@ -1214,7 +1329,7 @@ body:has(dialog[open]){overflow:hidden}
       <a href="#branchen">Branchen</a>
       <a href="#websites">Websites</a>
       <a href="#kampagnen">Kampagnen</a>
-      <a href="#grafiken">Grafiken</a>
+      <a href="#pakete">Pakete</a>
       <a href="#services">Services</a>
       <a href="/ratgeber/">Ratgeber</a>
       <a href="#faq">Fragen</a>
@@ -1231,7 +1346,7 @@ body:has(dialog[open]){overflow:hidden}
     <a href="#branchen">Branchen</a>
     <a href="#websites">Websites</a>
     <a href="#kampagnen">Kampagnen</a>
-    <a href="#grafiken">Grafiken</a>
+    <a href="#pakete">Pakete</a>
     <a href="#services">Services</a>
     <a href="/ratgeber/">Ratgeber</a>
     <a href="#faq">Fragen</a>
@@ -1245,7 +1360,7 @@ body:has(dialog[open]){overflow:hidden}
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <h1 id="hero-h">Fertiges Marketing für deinen Verkauf.</h1>
-      <p class="hero-sub">Websites, Google Ads, Social-Media-Kampagnen und Grafiken für KMU in der Schweiz und in Liechtenstein. Auswählen, bestellen, starten. Zu Festpreisen in CHF, mit Offerte und Rechnung per E-Mail.</p>
+      <p class="hero-sub">Fertige Websites, Google Ads, Social Media und Grafiken für Handwerk, Coiffeur, Cafés, Kosmetikstudios und Garagen in der Schweiz und Liechtenstein. Auswählen, bestellen, starten. Zu Festpreisen in CHF, mit Offerte und Rechnung per E-Mail.</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="/portal/#registrieren">Konto erstellen</a>
         <a class="btn btn-ghost btn-lg" href="#websites">Fertige Websites ansehen</a>
@@ -1264,27 +1379,30 @@ body:has(dialog[open]){overflow:hidden}
           </div>
 
           <div class="pane pane-web" data-pane="web" style="--z:0px;--d:.55s" aria-hidden="true">
-            <div class="ms ms-ins" aria-hidden="true">
-  <div class="ms-bar"><i class="ms-dot"></i><i class="ms-dot"></i><i class="ms-dot"></i><span class="ms-url">ihre-firma.ch/krankenkassen</span></div>
+            <div class="ms ms-hw" aria-hidden="true">
+  <div class="ms-bar"><i class="ms-dot"></i><i class="ms-dot"></i><i class="ms-dot"></i><span class="ms-url">ihre-schreinerei.ch</span></div>
   <div class="ms-page">
-    <div class="ms-nav"><span class="ms-logo">Ihr Logo</span><span>Vergleich</span><span>Ratgeber</span><span>Kontakt</span><i class="ms-navcta">Beratung</i></div>
+    <div class="ms-nav"><span class="ms-logo">Ihr Logo</span><span>Leistungen</span><span>Referenzen</span><span>Über uns</span><i class="ms-navcta">Offerte</i></div>
     <div class="ms-hero">
       <div class="ms-copy">
-        <div class="ms-h">Bis zu 30% sparen beim Krankenkassen-Wechsel</div>
-        <div class="ms-p">Prämien vergleichen, Kasse wechseln, Geld sparen. In drei Minuten zum Angebot.</div>
-        <span class="ms-btn">Jetzt vergleichen</span>
+        <div class="ms-h">Massarbeit aus Holz für Ihr Zuhause</div>
+        <div class="ms-p">Küchen, Schränke und Innenausbau aus der Region. Fotos und Masse senden, Offerte erhalten.</div>
+        <span class="ms-btn">Offerte anfragen</span>
       </div>
       <div class="ms-w">
         <div class="ms-card">
-          <div class="ms-card-h">Ihr Vergleich</div>
-          <div class="ms-row is-top"><i class="ms-ck"></i><span class="ms-t">Grundversicherung</span><b class="ms-pill">Empfohlen</b></div>
-          <div class="ms-row"><i class="ms-ck"></i><span class="ms-t">Hausarztmodell</span><span class="ms-bar-s" style="--w:72%"></span></div>
-          <div class="ms-row"><i class="ms-ck"></i><span class="ms-t">Telemedizin</span><span class="ms-bar-s" style="--w:46%"></span></div>
-          <div class="ms-fields"><span class="ms-in">PLZ</span><span class="ms-in">Jahrgang</span></div>
+          <div class="ms-card-h">Referenzen</div>
+          <div class="ms-gal">
+            <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#efe0cc"/><rect x="6" y="10" width="48" height="24" rx="2" fill="#c98f4f"/><rect x="10" y="14" width="18" height="16" fill="#e8c9a0"/><rect x="32" y="14" width="18" height="16" fill="#e8c9a0"/></svg>
+            <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#e6ecef"/><rect x="0" y="28" width="60" height="12" fill="#a8754a"/><rect x="14" y="8" width="32" height="20" rx="2" fill="#fff"/><rect x="18" y="12" width="24" height="3" fill="#9a5b1e"/></svg>
+            <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#f3ead9"/><path d="M0 40 22 14l14 14 8-8 16 20z" fill="#9a5b1e"/></svg>
+            <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#e9dcc8"/><rect x="8" y="6" width="10" height="34" fill="#b9824a"/><rect x="25" y="6" width="10" height="34" fill="#c98f4f"/><rect x="42" y="6" width="10" height="34" fill="#a8754a"/></svg>
+          </div>
+          <div class="ms-fields"><span class="ms-in">Projekt</span><span class="ms-in">Fotos hochladen</span></div>
         </div>
       </div>
     </div>
-    <div class="ms-foot"><span>Unabhängige Beratung</span><span>Kostenlos und unverbindlich</span><span>Daten sicher</span></div>
+    <div class="ms-foot"><span>Aus der Region</span><span>Fixe Offerte</span><span>Termingerecht</span></div>
   </div>
 </div>
 
@@ -1292,17 +1410,17 @@ body:has(dialog[open]){overflow:hidden}
 
           <div class="pane pane-story" data-pane="gfx" style="--z:120px;--d:.9s" aria-hidden="true">
             <div class="gfx gfx-story">
-              <svg class="gfx-house" viewBox="0 0 48 48"><path d="M6 24 24 8l18 16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 22v18h26V22" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><rect x="20" y="29" width="8" height="11" rx="1.5" fill="#fff"/></svg>
-              <b>Was ist dein Zuhause wert?</b>
-              <i>Jetzt bewerten</i>
+              <svg class="gfx-house" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="6.5" cy="6.5" r="2.8"/><circle cx="6.5" cy="17.5" r="2.8"/><path d="M8.6 8.4 20 18.5M8.6 15.6 20 5.5"/></svg>
+              <b>Neuer Look fürs neue Jahr?</b>
+              <i>Termin buchen</i>
             </div>
           </div>
 
           <div class="pane pane-sq" data-pane="gfx" style="--z:90px;--d:1.05s" aria-hidden="true">
             <div class="gfx gfx-sq">
               <svg class="gfx-mark" viewBox="0 0 24 24"><use href="#logo-l"/></svg>
-              <b>Hypothek neu verhandeln?</b>
-              <i>Jetzt prüfen</i>
+              <b>Reifenwechsel jetzt planen</b>
+              <i>Termin anfragen</i>
             </div>
           </div>
 
@@ -1320,9 +1438,9 @@ body:has(dialog[open]){overflow:hidden}
 
           <div class="pane pane-banner" data-pane="gfx" style="--z:60px;--d:1.35s" aria-hidden="true">
             <div class="gfx gfx-banner">
-              <svg class="gfx-gold" viewBox="0 0 40 28"><path d="M3 25 7 15h26l4 10z" fill="#e8bd55"/><path d="M12 15l3-8h10l3 8z" fill="#f4d98a"/></svg>
-              <b>Vermögen sichern mit Gold</b>
-              <i>Erstgespräch</i>
+              <svg class="gfx-gold" viewBox="0 0 40 28"><rect x="3" y="6" width="34" height="18" rx="3" fill="#f4d98a"/><path d="M20 6v18" stroke="#e8bd55" stroke-width="3"/><path d="M3 14h34" stroke="#e8bd55" stroke-width="3"/></svg>
+              <b>Gutscheine fürs Café</b>
+              <i>Jetzt bestellen</i>
             </div>
           </div>
 
@@ -1346,11 +1464,11 @@ body:has(dialog[open]){overflow:hidden}
   <div class="wrap">
     <div class="sec-head">
       <h2 id="ind-h">Für deine Branche gebaut</h2>
-      <p class="intro">Ob Handwerk, Garage, Praxis oder Agentur: Wir entwickeln, beraten und betreuen dein Marketing. Wähle deine Branche und sieh, was wir für dich bauen.</p>
+      <p class="intro">Handwerk, Coiffeur, Café, Kosmetikstudio oder Garage: Jede Branche hat ihre eigenen Kunden und Saisons. Wir entwickeln, beraten und betreuen dein Marketing passend dazu.</p>
     </div>
 
     <ul class="ind-grid" id="ind">
-      <li class="ind" style="--c:#b4781a" tabindex="0">
+      <li class="ind" style="--c:#9a5b1e" tabindex="0">
         <div class="ind-in">
           <div class="ind-f">
             <span class="ind-ico"><svg class="ico" aria-hidden="true"><use href="#i-tool"/></svg></span>
@@ -1358,9 +1476,65 @@ body:has(dialog[open]){overflow:hidden}
             <p>Schreiner, Maler, Elektriker, Sanitär, Gartenbau</p>
           </div>
           <div class="ind-b">
-            <h3>Für Handwerksbetriebe</h3>
-            <ul><li>Website mit Referenzen und Offertanfrage</li><li>Google Ads für deine Region</li><li>Vorlagen für Flyer, Fahrzeug und Baustellentafel</li></ul>
+            <h3>Für Handwerk</h3>
+            <ul><li>Website mit Referenzen und Offertanfrage</li><li>Google Ads in deinem Einzugsgebiet</li><li>Vorlagen für Flyer, Fahrzeug und Baustellentafel</li></ul>
             <a class="ind-more" href="/branchen/handwerk/">Mehr zu Handwerk</a>
+          </div>
+        </div>
+      </li>
+      <li class="ind" style="--c:#8a6a33" tabindex="0">
+        <div class="ind-in">
+          <div class="ind-f">
+            <span class="ind-ico"><svg class="ico" aria-hidden="true"><use href="#i-scissors"/></svg></span>
+            <h3>Coiffeur und Barbershop</h3>
+            <p>Coiffeur, Barbershop, Hair Studio</p>
+          </div>
+          <div class="ind-b">
+            <h3>Für Coiffeur und Barbershop</h3>
+            <ul><li>Website mit Preisliste und Terminbuchung</li><li>Social-Media-Beiträge und Instagram-Ads</li><li>Gutschein- und Aktionsgrafiken</li></ul>
+            <a class="ind-more" href="/branchen/coiffeur-barbershop/">Mehr zu Coiffeur und Barbershop</a>
+          </div>
+        </div>
+      </li>
+      <li class="ind" style="--c:#8b5e3c" tabindex="0">
+        <div class="ind-in">
+          <div class="ind-f">
+            <span class="ind-ico"><svg class="ico" aria-hidden="true"><use href="#i-cup"/></svg></span>
+            <h3>Cafés und Gastronomie</h3>
+            <p>Café, Bäckerei, Bistro, Restaurant, Bar</p>
+          </div>
+          <div class="ind-b">
+            <h3>Für Cafés und Gastronomie</h3>
+            <ul><li>Website mit Karte, Öffnungszeiten und Reservation</li><li>Kampagnen für Events und Saisonkarte</li><li>Grafiken für Social Media und Aushang</li></ul>
+            <a class="ind-more" href="/branchen/cafe-gastronomie/">Mehr zu Cafés und Gastronomie</a>
+          </div>
+        </div>
+      </li>
+      <li class="ind" style="--c:#b5577a" tabindex="0">
+        <div class="ind-in">
+          <div class="ind-f">
+            <span class="ind-ico"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg></span>
+            <h3>Kosmetikstudios</h3>
+            <p>Kosmetik, Nails, Wimpern, Massage, Spa</p>
+          </div>
+          <div class="ind-b">
+            <h3>Für Kosmetikstudios</h3>
+            <ul><li>Website mit Behandlungen und Terminbuchung</li><li>Instagram- und Facebook-Ads in deiner Region</li><li>Gutscheine und Beiträge im Studio-Design</li></ul>
+            <a class="ind-more" href="/branchen/kosmetikstudio/">Mehr zu Kosmetikstudios</a>
+          </div>
+        </div>
+      </li>
+      <li class="ind" style="--c:#c23a22" tabindex="0">
+        <div class="ind-in">
+          <div class="ind-f">
+            <span class="ind-ico"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg></span>
+            <h3>Autohaus und Occasionen</h3>
+            <p>Autohaus, Occasionshandel, Autoverkaufsplatz</p>
+          </div>
+          <div class="ind-b">
+            <h3>Für Autohaus und Occasionen</h3>
+            <ul><li>Website mit Fahrzeugübersicht und Probefahrt</li><li>Kampagnen für Fahrzeuge und Eintausch</li><li>Fahrzeug-Grafiken und kurze Videos</li></ul>
+            <a class="ind-more" href="/branchen/autohandel/">Mehr zu Autohaus und Occasionen</a>
           </div>
         </div>
       </li>
@@ -1369,26 +1543,12 @@ body:has(dialog[open]){overflow:hidden}
           <div class="ind-f">
             <span class="ind-ico"><svg class="ico" aria-hidden="true"><use href="#i-car"/></svg></span>
             <h3>Autogaragen</h3>
-            <p>Werkstatt, Occasionen, Reifen, Carrosserie</p>
+            <p>Werkstatt, Reifenservice, Carrosserie</p>
           </div>
           <div class="ind-b">
-            <h3>Für Garagen</h3>
-            <ul><li>Website mit Fahrzeugangebot und Serviceanfrage</li><li>Saison-Kampagnen für Service und Reifenwechsel</li><li>Social-Media-Grafiken für neue Fahrzeuge</li></ul>
+            <h3>Für Autogaragen</h3>
+            <ul><li>Website mit Online-Terminanfrage</li><li>Saison-Kampagnen für Reifen und Service</li><li>Social-Media-Grafiken für Aktionen</li></ul>
             <a class="ind-more" href="/branchen/autogarage/">Mehr zu Autogaragen</a>
-          </div>
-        </div>
-      </li>
-      <li class="ind" style="--c:#0f8a7a" tabindex="0">
-        <div class="ind-in">
-          <div class="ind-f">
-            <span class="ind-ico"><svg class="ico" aria-hidden="true"><use href="#i-med"/></svg></span>
-            <h3>Praxen</h3>
-            <p>Arzt, Zahnarzt, Physiotherapie, Therapie</p>
-          </div>
-          <div class="ind-b">
-            <h3>Für Praxen</h3>
-            <ul><li>Website mit Leistungen, Team und Terminanfrage</li><li>Kampagnen für Stelleninserate und Recruiting</li><li>Grafiken im Design deiner Praxis</li></ul>
-            <a class="ind-more" href="/branchen/praxis/">Mehr zu Praxen</a>
           </div>
         </div>
       </li>
@@ -1401,7 +1561,7 @@ body:has(dialog[open]){overflow:hidden}
           </div>
           <div class="ind-b">
             <h3>Für Agenturen</h3>
-            <ul><li>Websites und Grafiken auf Wunsch ohne unseren Namen</li><li>Kampagnen-Setups zum Festpreis</li><li>Mehr Kapazität, ohne eigenes Team aufzubauen</li></ul>
+            <ul><li>Websites und Grafiken auf Wunsch ohne unseren Namen</li><li>Kampagnen-Setups zum Festpreis</li><li>Mehr Kapazität ohne eigenes Team</li></ul>
             <a class="ind-more" href="/branchen/agentur/">Mehr zu Agenturen</a>
           </div>
         </div>
@@ -1420,49 +1580,8 @@ body:has(dialog[open]){overflow:hidden}
           </div>
         </div>
       </li>
-      <li class="ind" style="--c:#2a6fb8" tabindex="0">
-        <div class="ind-in">
-          <div class="ind-f">
-            <span class="ind-ico"><svg class="ico" aria-hidden="true"><use href="#i-house"/></svg></span>
-            <h3>Immobilien</h3>
-            <p>Makler, Verwaltungen, Bauträger</p>
-          </div>
-          <div class="ind-b">
-            <h3>Für Immobilien</h3>
-            <ul><li>Bewertungs-Landingpage für Eigentümer</li><li>Kampagnen für Vermarktung und Akquise</li><li>Grafiken für Objekte und Exposés</li></ul>
-            <a class="ind-more" href="/branchen/immobilien/">Mehr zu Immobilien</a>
-          </div>
-        </div>
-      </li>
-      <li class="ind" style="--c:#123a6e" tabindex="0">
-        <div class="ind-in">
-          <div class="ind-f">
-            <span class="ind-ico"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span>
-            <h3>Versicherung und Finanzen</h3>
-            <p>Broker, Berater, Vermögensverwaltung</p>
-          </div>
-          <div class="ind-b">
-            <h3>Für Finanzberufe</h3>
-            <ul><li>Vergleichs- und Beratungsseiten</li><li>Kampagnen für Google und Social Media</li><li>Seriöse Grafiken im Corporate Design</li></ul>
-            <a class="ind-more" href="/branchen/versicherung-finanzen/">Mehr zu Versicherung und Finanzen</a>
-          </div>
-        </div>
-      </li>
-      <li class="ind" style="--c:#c2410c" tabindex="0">
-        <div class="ind-in">
-          <div class="ind-f">
-            <span class="ind-ico"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg></span>
-            <h3>Gastronomie und Handel</h3>
-            <p>Restaurant, Café, Laden, Onlineshop</p>
-          </div>
-          <div class="ind-b">
-            <h3>Für Gastro und Handel</h3>
-            <ul><li>Website mit Angebot, Öffnungszeiten und Anfahrt</li><li>Kampagnen für Aktionen und Events</li><li>Grafiken für Social Media und Aushang</li></ul>
-            <a class="ind-more" href="/branchen/gastronomie-handel/">Mehr zu Gastronomie und Handel</a>
-          </div>
-        </div>
-      </li>
     </ul>
+    <p class="ind-also">Ausserdem: <a href="/branchen/praxis/">Praxen</a> · <a href="/branchen/immobilien/">Immobilien</a> · <a href="/branchen/versicherung-finanzen/">Versicherung und Finanzen</a> · <a href="/branchen/">Alle Branchen</a></p>
 
     <div class="pillars">
       <div class="pil">
@@ -1485,152 +1604,164 @@ body:has(dialog[open]){overflow:hidden}
   <div class="wrap">
     <div class="sec-head">
       <h2 id="web-h">Fertige Websites für deine Branche</h2>
-      <p class="intro">Jede Seite ist startklar, mit Formular, passenden Texten und Vertrauenselementen. Wir passen sie an dein Unternehmen an.</p>
+      <p class="intro">Wähle deine Branche und sieh, wie deine neue Website aussehen kann. Jede Vorlage ist startklar, mit Formular, passenden Texten und klarem Weg zur Anfrage. Wir passen sie an dein Geschäft an.</p>
     </div>
   </div>
 
   <div class="flow" id="flow" tabindex="0" role="group" aria-roledescription="Karussell" aria-label="Fertige Websites nach Branche. Mit den Pfeiltasten wechseln.">
     <div class="flow-track" aria-hidden="true">
-      <figure class="flow-item" data-i="0"><div class="ms ms-ins" aria-hidden="true">
-  <div class="ms-bar"><i class="ms-dot"></i><i class="ms-dot"></i><i class="ms-dot"></i><span class="ms-url">ihre-firma.ch/krankenkassen</span></div>
+      <figure class="flow-item" data-i="0"><div class="ms ms-hw" aria-hidden="true">
+  <div class="ms-bar"><i class="ms-dot"></i><i class="ms-dot"></i><i class="ms-dot"></i><span class="ms-url">ihre-schreinerei.ch</span></div>
   <div class="ms-page">
-    <div class="ms-nav"><span class="ms-logo">Ihr Logo</span><span>Vergleich</span><span>Ratgeber</span><span>Kontakt</span><i class="ms-navcta">Beratung</i></div>
+    <div class="ms-nav"><span class="ms-logo">Ihr Logo</span><span>Leistungen</span><span>Referenzen</span><span>Über uns</span><i class="ms-navcta">Offerte</i></div>
     <div class="ms-hero">
       <div class="ms-copy">
-        <div class="ms-h">Bis zu 30% sparen beim Krankenkassen-Wechsel</div>
-        <div class="ms-p">Prämien vergleichen, Kasse wechseln, Geld sparen. In drei Minuten zum Angebot.</div>
-        <span class="ms-btn">Jetzt vergleichen</span>
+        <div class="ms-h">Massarbeit aus Holz für Ihr Zuhause</div>
+        <div class="ms-p">Küchen, Schränke und Innenausbau aus der Region. Fotos und Masse senden, Offerte erhalten.</div>
+        <span class="ms-btn">Offerte anfragen</span>
       </div>
       <div class="ms-w">
         <div class="ms-card">
-          <div class="ms-card-h">Ihr Vergleich</div>
-          <div class="ms-row is-top"><i class="ms-ck"></i><span class="ms-t">Grundversicherung</span><b class="ms-pill">Empfohlen</b></div>
-          <div class="ms-row"><i class="ms-ck"></i><span class="ms-t">Hausarztmodell</span><span class="ms-bar-s" style="--w:72%"></span></div>
-          <div class="ms-row"><i class="ms-ck"></i><span class="ms-t">Telemedizin</span><span class="ms-bar-s" style="--w:46%"></span></div>
-          <div class="ms-fields"><span class="ms-in">PLZ</span><span class="ms-in">Jahrgang</span></div>
+          <div class="ms-card-h">Referenzen</div>
+          <div class="ms-gal">
+            <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#efe0cc"/><rect x="6" y="10" width="48" height="24" rx="2" fill="#c98f4f"/><rect x="10" y="14" width="18" height="16" fill="#e8c9a0"/><rect x="32" y="14" width="18" height="16" fill="#e8c9a0"/></svg>
+            <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#e6ecef"/><rect x="0" y="28" width="60" height="12" fill="#a8754a"/><rect x="14" y="8" width="32" height="20" rx="2" fill="#fff"/><rect x="18" y="12" width="24" height="3" fill="#9a5b1e"/></svg>
+            <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#f3ead9"/><path d="M0 40 22 14l14 14 8-8 16 20z" fill="#9a5b1e"/></svg>
+            <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#e9dcc8"/><rect x="8" y="6" width="10" height="34" fill="#b9824a"/><rect x="25" y="6" width="10" height="34" fill="#c98f4f"/><rect x="42" y="6" width="10" height="34" fill="#a8754a"/></svg>
+          </div>
+          <div class="ms-fields"><span class="ms-in">Projekt</span><span class="ms-in">Fotos hochladen</span></div>
         </div>
       </div>
     </div>
-    <div class="ms-foot"><span>Unabhängige Beratung</span><span>Kostenlos und unverbindlich</span><span>Daten sicher</span></div>
+    <div class="ms-foot"><span>Aus der Region</span><span>Fixe Offerte</span><span>Termingerecht</span></div>
   </div>
 </div>
 </figure>
-      <figure class="flow-item" data-i="1"><div class="ms ms-fin" aria-hidden="true">
-  <div class="ms-bar"><i class="ms-dot"></i><i class="ms-dot"></i><i class="ms-dot"></i><span class="ms-url">ihre-firma.ch/hypothek</span></div>
+      <figure class="flow-item" data-i="1"><div class="ms ms-cb" aria-hidden="true">
+  <div class="ms-bar"><i class="ms-dot"></i><i class="ms-dot"></i><i class="ms-dot"></i><span class="ms-url">ihr-salon.ch</span></div>
   <div class="ms-page">
-    <div class="ms-nav"><span class="ms-logo">Ihr Logo</span><span>Hypotheken</span><span>Rechner</span><span>Beratung</span><i class="ms-navcta">Termin</i></div>
+    <div class="ms-nav"><span class="ms-logo">Ihr Logo</span><span>Leistungen</span><span>Preise</span><span>Team</span><i class="ms-navcta">Termin buchen</i></div>
     <div class="ms-hero">
       <div class="ms-copy">
-        <div class="ms-h">Ihre Traumimmobilie – jetzt Zinsen sichern</div>
-        <div class="ms-p">Monatliche Rate berechnen und unverbindlich beraten lassen.</div>
-        <span class="ms-btn">Kostenlose Beratung</span>
+        <div class="ms-h">Dein Schnitt. Dein Stil.</div>
+        <div class="ms-p">Coiffeur und Barbershop im Zentrum. Termin online buchen, ohne Warteschlange.</div>
+        <span class="ms-btn">Jetzt Termin wählen</span>
       </div>
       <div class="ms-w">
         <div class="ms-card">
-          <div class="ms-card-h">Hypothekenrechner</div>
-          <div class="ms-sl"><span>Kaufpreis</span><b>CHF 850’000</b><i style="--w:62%"></i></div>
-          <div class="ms-sl"><span>Eigenmittel</span><b>20%</b><i style="--w:34%"></i></div>
-          <div class="ms-sl"><span>Laufzeit</span><b>10 Jahre</b><i style="--w:48%"></i></div>
-          <div class="ms-res"><span>Monatliche Rate</span><b>CHF 2’140</b></div>
+          <div class="ms-card-h">Preise</div>
+          <div class="ms-pr"><span>Herrenschnitt</span><b>CHF 45</b></div>
+          <div class="ms-pr"><span>Bart trimmen</span><b>CHF 25</b></div>
+          <div class="ms-pr"><span>Damenschnitt</span><b>ab CHF 75</b></div>
+          <div class="ms-slots"><i>09:30</i><i class="on">10:15</i><i>11:00</i><i>14:30</i></div>
         </div>
       </div>
     </div>
-    <div class="ms-foot"><span>Persönliche Beratung</span><span>Zinsen im Vergleich</span><span>Unverbindlich</span></div>
+    <div class="ms-foot"><span>Online buchen</span><span>Gutscheine</span><span>Parkplätze</span></div>
   </div>
 </div>
 </figure>
-      <figure class="flow-item" data-i="2"><div class="ms ms-imm" aria-hidden="true">
-  <div class="ms-bar"><i class="ms-dot"></i><i class="ms-dot"></i><i class="ms-dot"></i><span class="ms-url">ihre-firma.ch/bewertung</span></div>
+      <figure class="flow-item" data-i="2"><div class="ms ms-cafe" aria-hidden="true">
+  <div class="ms-bar"><i class="ms-dot"></i><i class="ms-dot"></i><i class="ms-dot"></i><span class="ms-url">ihr-cafe.ch</span></div>
   <div class="ms-page">
-    <div class="ms-nav"><span class="ms-logo">Ihr Logo</span><span>Verkaufen</span><span>Kaufen</span><span>Über uns</span><i class="ms-navcta">Kontakt</i></div>
+    <div class="ms-nav"><span class="ms-logo">Ihr Logo</span><span>Karte</span><span>Frühstück</span><span>Events</span><i class="ms-navcta">Reservieren</i></div>
     <div class="ms-hero">
       <div class="ms-copy">
-        <div class="ms-h">Was ist Ihre Immobilie wirklich wert?</div>
-        <div class="ms-p">In einer Minute zur ersten Einschätzung für Ihr Haus oder Ihre Wohnung.</div>
-        <span class="ms-btn">Kostenlose Bewertung</span>
+        <div class="ms-h">Guter Kaffee. Gute Gesellschaft.</div>
+        <div class="ms-p">Frühstück, hausgemachte Kuchen und Specialty Coffee. Heute bis 18 Uhr geöffnet.</div>
+        <span class="ms-btn">Tisch reservieren</span>
       </div>
       <div class="ms-w">
         <div class="ms-card ms-card-art">
-          <svg class="ms-art" viewBox="0 0 220 112" aria-hidden="true">
-            <rect x="0" y="96" width="220" height="16" rx="3" fill="#f4e3bd"/>
-            <circle cx="186" cy="26" r="13" fill="#f6d27a"/>
-            <rect x="52" y="48" width="92" height="52" rx="3" fill="#fff" stroke="#e4c88b" stroke-width="2"/>
-            <path d="M44 51 98 14l54 37z" fill="#b4781a"/>
-            <rect x="88" y="70" width="20" height="30" rx="2" fill="#7a4f10"/>
-            <rect x="62" y="60" width="18" height="16" rx="2" fill="#cfe3f8"/>
-            <rect x="116" y="60" width="18" height="16" rx="2" fill="#cfe3f8"/>
-            <rect x="160" y="62" width="5" height="36" rx="2" fill="#8a5a14"/>
-            <circle cx="162" cy="56" r="17" fill="#6bb386"/>
-          </svg>
-          <div class="ms-fields"><span class="ms-in">Adresse</span><span class="ms-in">Wohnfläche</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="ms-foot"><span>Marktkenntnis vor Ort</span><span>Diskret</span><span>Ohne Verpflichtung</span></div>
-  </div>
-</div>
-</figure>
-      <figure class="flow-item" data-i="3"><div class="ms ms-edm" aria-hidden="true">
-  <div class="ms-bar"><i class="ms-dot"></i><i class="ms-dot"></i><i class="ms-dot"></i><span class="ms-url">ihre-firma.ch/gold</span></div>
-  <div class="ms-page">
-    <div class="ms-nav"><span class="ms-logo">Ihr Logo</span><span>Barren</span><span>Münzen</span><span>Lagerung</span><i class="ms-navcta">Gespräch</i></div>
-    <div class="ms-hero">
-      <div class="ms-copy">
-        <div class="ms-h">Vermögen sichern mit physischem Gold</div>
-        <div class="ms-p">Barren und Münzen kaufen, sicher lagern und jederzeit verkaufen.</div>
-        <span class="ms-btn">Erstgespräch sichern</span>
-      </div>
-      <div class="ms-w">
-        <div class="ms-card ms-card-art">
-          <svg class="ms-art" viewBox="0 0 220 112" aria-hidden="true">
-            <defs>
-              <linearGradient id="gGoldF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e3a0"/><stop offset=".55" stop-color="#e0b24a"/><stop offset="1" stop-color="#b98a22"/></linearGradient>
-              <linearGradient id="gGoldT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#eec766"/></linearGradient>
-            </defs>
-            <ellipse cx="110" cy="102" rx="92" ry="7" fill="#ddd7f0"/>
-            <path d="M34 98 44 74h64l10 24z" fill="url(#gGoldF)"/><path d="M44 74h64l-6-10H50z" fill="url(#gGoldT)"/>
-            <path d="M104 98 114 74h64l10 24z" fill="url(#gGoldF)"/><path d="M114 74h64l-6-10h-52z" fill="url(#gGoldT)"/>
-            <path d="M69 62 79 38h64l10 24z" fill="url(#gGoldF)"/><path d="M79 38h64l-6-10H85z" fill="url(#gGoldT)"/>
-            <path d="M58 90h40M128 90h40M93 54h40" stroke="#fff3c4" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-          </svg>
-          <div class="ms-fields"><span class="ms-in">Physisch</span><span class="ms-in">Versichert</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="ms-foot"><span>Physisch</span><span>Sichere Lagerung</span><span>Persönlich</span></div>
-  </div>
-</div>
-</figure>
-      <figure class="flow-item" data-i="4"><div class="ms ms-kry" aria-hidden="true">
-  <div class="ms-bar"><i class="ms-dot"></i><i class="ms-dot"></i><i class="ms-dot"></i><span class="ms-url">ihre-firma.ch/trading</span></div>
-  <div class="ms-page">
-    <div class="ms-nav"><span class="ms-logo">Ihr Logo</span><span>Märkte</span><span>Tools</span><span>Support</span><i class="ms-navcta">Anmelden</i></div>
-    <div class="ms-hero">
-      <div class="ms-copy">
-        <div class="ms-h">Krypto-Trading auf professionellem Niveau</div>
-        <div class="ms-p">Handeln mit klaren Gebühren, starken Tools und persönlichem Support.</div>
-        <span class="ms-btn">Account eröffnen</span>
-      </div>
-      <div class="ms-w">
-        <div class="ms-card ms-card-chart">
-          <div class="ms-chart-h"><span>Kursverlauf</span><b>+4,2%</b></div>
           <svg class="ms-art" viewBox="0 0 220 92" aria-hidden="true">
-            <path d="M0 70 C20 64,30 58,50 52 S88 44,108 34 S150 28,172 18 S206 10,220 6" fill="none" stroke="#14b8a6" stroke-width="1.6" opacity=".55"/>
-            <g stroke-width="1.6" stroke-linecap="round">
-              <g stroke="#2fd39a"><path d="M12 62v18M26 56v20M40 50v18M54 44v20M68 48v16M82 38v20M96 34v18M110 28v20M124 30v16M138 22v20M152 20v18M166 12v22M180 14v16M194 8v20M208 4v18"/></g>
-            </g>
-            <g>
-              <rect x="9" y="66" width="6" height="10" rx="1.2" fill="#ef5b6b"/><rect x="23" y="60" width="6" height="12" rx="1.2" fill="#2fd39a"/><rect x="37" y="54" width="6" height="10" rx="1.2" fill="#2fd39a"/>
-              <rect x="51" y="48" width="6" height="12" rx="1.2" fill="#2fd39a"/><rect x="65" y="52" width="6" height="8" rx="1.2" fill="#ef5b6b"/><rect x="79" y="42" width="6" height="12" rx="1.2" fill="#2fd39a"/>
-              <rect x="93" y="38" width="6" height="10" rx="1.2" fill="#2fd39a"/><rect x="107" y="32" width="6" height="12" rx="1.2" fill="#2fd39a"/><rect x="121" y="34" width="6" height="8" rx="1.2" fill="#ef5b6b"/>
-              <rect x="135" y="26" width="6" height="12" rx="1.2" fill="#2fd39a"/><rect x="149" y="24" width="6" height="10" rx="1.2" fill="#2fd39a"/><rect x="163" y="16" width="6" height="14" rx="1.2" fill="#2fd39a"/>
-              <rect x="177" y="18" width="6" height="8" rx="1.2" fill="#ef5b6b"/><rect x="191" y="12" width="6" height="12" rx="1.2" fill="#2fd39a"/><rect x="205" y="8" width="6" height="10" rx="1.2" fill="#2fd39a"/>
-            </g>
+            <rect x="0" y="80" width="220" height="12" rx="3" fill="#ecd9c3"/>
+            <path d="M62 34h62v26c0 12-10 20-22 20H84c-12 0-22-8-22-20z" fill="#fff" stroke="#8b5e3c" stroke-width="3"/>
+            <path d="M124 42h8c7 0 7 14 0 14h-8" fill="none" stroke="#8b5e3c" stroke-width="3"/>
+            <ellipse cx="93" cy="36" rx="28" ry="5" fill="#6b4226"/>
+            <path d="M82 10c-4 6 4 8 0 14M96 6c-4 6 4 8 0 14M110 10c-4 6 4 8 0 14" stroke="#c9a789" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <circle cx="170" cy="62" r="18" fill="#e7b96a"/><path d="M152 62h36" stroke="#b07a2e" stroke-width="2"/>
           </svg>
+          <div class="ms-pr"><span>Cappuccino</span><b>5.20</b></div>
+          <div class="ms-pr"><span>Frühstücksteller</span><b>18.50</b></div>
         </div>
       </div>
     </div>
-    <div class="ms-foot"><span>Klare Gebühren</span><span>Starke Tools</span><span>Persönlicher Support</span></div>
+    <div class="ms-foot"><span>Hausgemacht</span><span>Terrasse</span><span>Take-away</span></div>
+  </div>
+</div>
+</figure>
+      <figure class="flow-item" data-i="3"><div class="ms ms-kos" aria-hidden="true">
+  <div class="ms-bar"><i class="ms-dot"></i><i class="ms-dot"></i><i class="ms-dot"></i><span class="ms-url">ihr-kosmetikstudio.ch</span></div>
+  <div class="ms-page">
+    <div class="ms-nav"><span class="ms-logo">Ihr Logo</span><span>Behandlungen</span><span>Preise</span><span>Über mich</span><i class="ms-navcta">Termin</i></div>
+    <div class="ms-hero">
+      <div class="ms-copy">
+        <div class="ms-h">Zeit für dich.</div>
+        <div class="ms-p">Gesichtsbehandlungen, Wimpern und Nails in entspannter Atmosphäre. Online Termin buchen.</div>
+        <span class="ms-btn">Behandlung wählen</span>
+      </div>
+      <div class="ms-w">
+        <div class="ms-card">
+          <div class="ms-card-h">Behandlungen</div>
+          <div class="ms-row is-top"><i class="ms-ck"></i><span class="ms-t">Gesichtsbehandlung</span><b class="ms-pill">60 Min</b></div>
+          <div class="ms-row"><i class="ms-ck"></i><span class="ms-t">Wimpernlifting</span><span class="ms-dur">45 Min</span></div>
+          <div class="ms-row"><i class="ms-ck"></i><span class="ms-t">Maniküre</span><span class="ms-dur">30 Min</span></div>
+          <div class="ms-fields"><span class="ms-in">Datum</span><span class="ms-in">Uhrzeit</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ms-foot"><span>Persönliche Beratung</span><span>Online buchen</span><span>Gutscheine</span></div>
+  </div>
+</div>
+</figure>
+      <figure class="flow-item" data-i="4"><div class="ms ms-ah" aria-hidden="true">
+  <div class="ms-bar"><i class="ms-dot"></i><i class="ms-dot"></i><i class="ms-dot"></i><span class="ms-url">ihr-autohaus.ch/occasionen</span></div>
+  <div class="ms-page">
+    <div class="ms-nav"><span class="ms-logo">Ihr Logo</span><span>Fahrzeuge</span><span>Finanzierung</span><span>Ankauf</span><i class="ms-navcta">Probefahrt</i></div>
+    <div class="ms-hero">
+      <div class="ms-copy">
+        <div class="ms-h">Ihr nächstes Auto steht schon bereit.</div>
+        <div class="ms-p">Geprüfte Occasionen, Finanzierung und Eintausch. Probefahrt online anfragen.</div>
+        <span class="ms-btn">Fahrzeuge ansehen</span>
+      </div>
+      <div class="ms-w">
+        <div class="ms-card">
+          <div class="ms-car">
+            <svg viewBox="0 0 120 50"><rect width="120" height="50" rx="6" fill="#f3f5f8"/><path d="M14 36c0-6 4-9 10-10l14-10c3-2 6-3 10-3h22c4 0 7 1 10 4l9 9c8 1 17 3 17 10v2H14z" fill="#e0482d"/><path d="M42 18h14v8H34zM60 18h12l8 8H60z" fill="#cfe3f8"/><circle cx="34" cy="38" r="7" fill="#1f2937"/><circle cx="34" cy="38" r="3" fill="#cbd5e1"/><circle cx="88" cy="38" r="7" fill="#1f2937"/><circle cx="88" cy="38" r="3" fill="#cbd5e1"/></svg>
+            <div><span>Kombi · 2021 · 48’000 km</span><b>CHF 24’900</b></div>
+          </div>
+          <div class="ms-car">
+            <svg viewBox="0 0 120 50"><rect width="120" height="50" rx="6" fill="#f3f5f8"/><path d="M12 36c0-5 4-8 9-9l16-12c4-2 8-3 12-3h18c6 0 9 2 13 6l8 8c9 1 20 3 20 10v2H12z" fill="#334155"/><path d="M40 17h15v9H32zM59 17h11l9 9H59z" fill="#cfe3f8"/><circle cx="33" cy="38" r="7" fill="#111827"/><circle cx="33" cy="38" r="3" fill="#cbd5e1"/><circle cx="90" cy="38" r="7" fill="#111827"/><circle cx="90" cy="38" r="3" fill="#cbd5e1"/></svg>
+            <div><span>SUV · 2022 · 31’000 km</span><b>CHF 33’500</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ms-foot"><span>Geprüft</span><span>Eintausch möglich</span><span>Finanzierung</span></div>
+  </div>
+</div>
+</figure>
+      <figure class="flow-item" data-i="5"><div class="ms ms-gar" aria-hidden="true">
+  <div class="ms-bar"><i class="ms-dot"></i><i class="ms-dot"></i><i class="ms-dot"></i><span class="ms-url">ihre-garage.ch/termin</span></div>
+  <div class="ms-page">
+    <div class="ms-nav"><span class="ms-logo">Ihr Logo</span><span>Service</span><span>Reifen</span><span>MFK</span><i class="ms-navcta">Termin</i></div>
+    <div class="ms-hero">
+      <div class="ms-copy">
+        <div class="ms-h">Service, Reifen und MFK aus einer Hand.</div>
+        <div class="ms-p">Ihre Garage für alle Marken. Termin online anfragen, wir bestätigen per SMS.</div>
+        <span class="ms-btn">Termin anfragen</span>
+      </div>
+      <div class="ms-w">
+        <div class="ms-card">
+          <div class="ms-card-h">Was dürfen wir tun?</div>
+          <div class="ms-row is-top"><i class="ms-ck"></i><span class="ms-t">Reifenwechsel</span><b class="ms-pill">Saison</b></div>
+          <div class="ms-row"><i class="ms-ck"></i><span class="ms-t">Service</span></div>
+          <div class="ms-row"><i class="ms-ck"></i><span class="ms-t">MFK-Vorbereitung</span></div>
+          <div class="ms-fields"><span class="ms-in">Kennzeichen</span><span class="ms-in">Wunschtermin</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ms-foot"><span>Alle Marken</span><span>Ersatzwagen</span><span>Faire Preise</span></div>
   </div>
 </div>
 </figure>
@@ -1641,89 +1772,162 @@ body:has(dialog[open]){overflow:hidden}
 
   <div class="wrap">
     <div class="flow-tabs" role="tablist" aria-label="Branche wählen">
-      <button class="ftab" role="tab" type="button" id="tab-0" aria-controls="panel-0" aria-selected="true" style="--c:#0e5aa8"><i></i>Versicherungen</button>
-      <button class="ftab" role="tab" type="button" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1" style="--c:#1f7a4d"><i></i>Finanzen und Bank</button>
-      <button class="ftab" role="tab" type="button" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" style="--c:#b4781a"><i></i>Immobilien</button>
-      <button class="ftab" role="tab" type="button" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" style="--c:#5b4b9e"><i></i>Edelmetalle</button>
-      <button class="ftab" role="tab" type="button" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" style="--c:#0f8a7a"><i></i>Krypto</button>
+      <button class="ftab" role="tab" type="button" id="tab-0" aria-controls="panel-0" aria-selected="true" style="--c:#9a5b1e"><i></i>Handwerk</button>
+      <button class="ftab" role="tab" type="button" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1" style="--c:#8a6a33"><i></i>Coiffeur und Barbershop</button>
+      <button class="ftab" role="tab" type="button" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" style="--c:#8b5e3c"><i></i>Café</button>
+      <button class="ftab" role="tab" type="button" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" style="--c:#b5577a"><i></i>Kosmetikstudio</button>
+      <button class="ftab" role="tab" type="button" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" style="--c:#c23a22"><i></i>Autohaus und Occasionen</button>
+      <button class="ftab" role="tab" type="button" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1" style="--c:#0e5aa8"><i></i>Autogarage</button>
     </div>
 
     <div class="flow-panels">
-      <article class="fpanel" id="panel-0" role="tabpanel" aria-labelledby="tab-0" style="--c:#0e5aa8;--cbg:#eaf3fc">
+      <article class="fpanel" id="panel-0" role="tabpanel" aria-labelledby="tab-0" style="--c:#9a5b1e;--cbg:#f8efe4">
         <div class="fp-main">
-          <h3>Krankenkassen-Wechsel</h3>
-          <p>Startklare Seite mit Vergleichsrechner-Optik, Formular und Vertrauenssiegeln.</p>
-          <ul class="fp-tags"><li>Vergleichsrechner-Optik</li><li>Formular</li><li>Vertrauenssiegel</li></ul>
+          <h3>Website für Handwerksbetriebe</h3>
+          <p>Leistungen, Referenzgalerie und eine Offertanfrage, bei der Kunden Fotos und Masse gleich mitschicken.</p>
+          <ul class="fp-tags"><li>Referenzgalerie</li><li>Offertanfrage mit Fotos</li><li>Einzugsgebiet</li></ul>
+          <a class="more" href="/branchen/handwerk/">Alles für Handwerk</a>
         </div>
         <div class="fp-buy">
           <dl class="fp-prices">
-            <div><dt>Landingpage</dt><dd><span class="price">CHF 690</span><small>Pauschal, zzgl. MWST</small></dd></div>
-            <div><dt>Komplett-Funnel</dt><dd><span class="price">ab CHF 890</span><small>Startklar in 48 Stunden</small></dd></div>
+            <div><dt>Website-Vorlage</dt><dd><span class="price">CHF 790</span><small>Angepasst an dein Geschäft, zzgl. MWST</small></dd></div>
+            <div><dt>Paket «Sichtbar»</dt><dd><span class="price">CHF 1’970</span><small>Website, Grafiken, Google und Social Ads</small></dd></div>
           </dl>
           <a class="btn btn-primary" href="/portal/#registrieren">Jetzt bestellen</a>
         </div>
       </article>
 
-      <article class="fpanel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" style="--c:#1f7a4d;--cbg:#eaf6ef" hidden>
+      <article class="fpanel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" style="--c:#8a6a33;--cbg:#f6efe3" hidden>
         <div class="fp-main">
-          <h3>Hypotheken-Rechner</h3>
-          <p>Mit interaktivem Hypothekenrechner und direktem Beratungsformular.</p>
-          <ul class="fp-tags"><li>Interaktiver Rechner</li><li>Beratungsformular</li><li>Für Finanzierungsberatung</li></ul>
+          <h3>Website für Coiffeur und Barbershop</h3>
+          <p>Preisliste, Team und Terminbuchung in einem Look, der zu deinem Salon passt.</p>
+          <ul class="fp-tags"><li>Preisliste</li><li>Terminbuchung</li><li>Gutscheine</li></ul>
+          <a class="more" href="/branchen/coiffeur-barbershop/">Alles für Coiffeur und Barbershop</a>
         </div>
         <div class="fp-buy">
           <dl class="fp-prices">
-            <div><dt>Landingpage</dt><dd><span class="price">CHF 790</span><small>Pauschal, zzgl. MWST</small></dd></div>
-            <div><dt>Komplett-Funnel</dt><dd><span class="price">ab CHF 1’290</span><small>Inklusive Rechner</small></dd></div>
+            <div><dt>Website-Vorlage</dt><dd><span class="price">CHF 790</span><small>Angepasst an dein Geschäft, zzgl. MWST</small></dd></div>
+            <div><dt>Paket «Sichtbar»</dt><dd><span class="price">CHF 1’970</span><small>Website, Grafiken, Google und Social Ads</small></dd></div>
           </dl>
           <a class="btn btn-primary" href="/portal/#registrieren">Jetzt bestellen</a>
         </div>
       </article>
 
-      <article class="fpanel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" style="--c:#b4781a;--cbg:#fbf3e2" hidden>
+      <article class="fpanel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" style="--c:#8b5e3c;--cbg:#f6ece2" hidden>
         <div class="fp-main">
-          <h3>Immobilien-Bewertung</h3>
-          <p>Für Verkaufsinteressenten, mit Sofort-Bewertungs-Formular.</p>
-          <ul class="fp-tags"><li>Sofort-Bewertung</li><li>Für Verkaufsinteressenten</li></ul>
+          <h3>Website für Cafés</h3>
+          <p>Karte, Öffnungszeiten, Events und Tischreservation, auf dem Handy sofort sichtbar.</p>
+          <ul class="fp-tags"><li>Karte</li><li>Reservation</li><li>Events</li></ul>
+          <a class="more" href="/branchen/cafe-gastronomie/">Alles für Café</a>
         </div>
         <div class="fp-buy">
           <dl class="fp-prices">
-            <div><dt>Landingpage</dt><dd><span class="price">CHF 650</span><small>Pauschal, zzgl. MWST</small></dd></div>
-            <div><dt>Komplett-Funnel</dt><dd><span class="price">ab CHF 990</span><small>Sammelt Anfragen von Verkaufsinteressenten</small></dd></div>
+            <div><dt>Website-Vorlage</dt><dd><span class="price">CHF 790</span><small>Angepasst an dein Geschäft, zzgl. MWST</small></dd></div>
+            <div><dt>Paket «Sichtbar»</dt><dd><span class="price">CHF 1’970</span><small>Website, Grafiken, Google und Social Ads</small></dd></div>
           </dl>
           <a class="btn btn-primary" href="/portal/#registrieren">Jetzt bestellen</a>
         </div>
       </article>
 
-      <article class="fpanel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" style="--c:#5b4b9e;--cbg:#f0eefb" hidden>
+      <article class="fpanel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" style="--c:#b5577a;--cbg:#fbeef3" hidden>
         <div class="fp-main">
-          <h3>Gold-Investment</h3>
-          <p>Vertrauensbildende Seite für Edelmetall-Anleger.</p>
-          <ul class="fp-tags"><li>Vertrauensbildender Aufbau</li><li>Für Gold- und Silberanleger</li></ul>
+          <h3>Website für Kosmetikstudios</h3>
+          <p>Behandlungen mit Dauer und Preis, Terminbuchung und Gutscheine in ruhigem Design.</p>
+          <ul class="fp-tags"><li>Behandlungen</li><li>Terminbuchung</li><li>Gutscheine</li></ul>
+          <a class="more" href="/branchen/kosmetikstudio/">Alles für Kosmetikstudio</a>
         </div>
         <div class="fp-buy">
           <dl class="fp-prices">
-            <div><dt>Landingpage</dt><dd><span class="price">CHF 720</span><small>Pauschal, zzgl. MWST</small></dd></div>
-            <div><dt>Komplett-Funnel</dt><dd><span class="price">ab CHF 1’190</span><small>Für Gold- und Silberanleger</small></dd></div>
+            <div><dt>Website-Vorlage</dt><dd><span class="price">CHF 790</span><small>Angepasst an dein Geschäft, zzgl. MWST</small></dd></div>
+            <div><dt>Paket «Sichtbar»</dt><dd><span class="price">CHF 1’970</span><small>Website, Grafiken, Google und Social Ads</small></dd></div>
           </dl>
           <a class="btn btn-primary" href="/portal/#registrieren">Jetzt bestellen</a>
         </div>
       </article>
 
-      <article class="fpanel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" style="--c:#0f8a7a;--cbg:#e6f7f4" hidden>
+      <article class="fpanel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" style="--c:#c23a22;--cbg:#fdece8" hidden>
         <div class="fp-main">
-          <h3>Krypto-Trading</h3>
-          <p>Moderne Seite für tradingaffine Zielgruppen.</p>
-          <ul class="fp-tags"><li>Moderner Auftritt</li><li>Für Unternehmer und Trading-Interessierte</li></ul>
+          <h3>Website für Autohäuser und Occasionen</h3>
+          <p>Fahrzeugübersicht, Finanzierung, Eintausch und Probefahrt-Anfrage.</p>
+          <ul class="fp-tags"><li>Fahrzeugübersicht</li><li>Probefahrt</li><li>Eintausch</li></ul>
+          <a class="more" href="/branchen/autohandel/">Alles für Autohaus und Occasionen</a>
         </div>
         <div class="fp-buy">
           <dl class="fp-prices">
-            <div><dt>Landingpage</dt><dd><span class="price">CHF 750</span><small>Pauschal, zzgl. MWST</small></dd></div>
-            <div><dt>Komplett-Funnel</dt><dd><span class="price">ab CHF 1’490</span><small>Für Unternehmer und Trading-Interessierte</small></dd></div>
+            <div><dt>Website-Vorlage</dt><dd><span class="price">CHF 790</span><small>Angepasst an dein Geschäft, zzgl. MWST</small></dd></div>
+            <div><dt>Paket «Sichtbar»</dt><dd><span class="price">CHF 1’970</span><small>Website, Grafiken, Google und Social Ads</small></dd></div>
+          </dl>
+          <a class="btn btn-primary" href="/portal/#registrieren">Jetzt bestellen</a>
+        </div>
+      </article>
+
+      <article class="fpanel" id="panel-5" role="tabpanel" aria-labelledby="tab-5" style="--c:#0e5aa8;--cbg:#eaf3fc" hidden>
+        <div class="fp-main">
+          <h3>Website für Autogaragen</h3>
+          <p>Service, Reifenwechsel und MFK mit Online-Terminanfrage.</p>
+          <ul class="fp-tags"><li>Terminanfrage</li><li>Reifenwechsel</li><li>Alle Marken</li></ul>
+          <a class="more" href="/branchen/autogarage/">Alles für Autogarage</a>
+        </div>
+        <div class="fp-buy">
+          <dl class="fp-prices">
+            <div><dt>Website-Vorlage</dt><dd><span class="price">CHF 790</span><small>Angepasst an dein Geschäft, zzgl. MWST</small></dd></div>
+            <div><dt>Paket «Sichtbar»</dt><dd><span class="price">CHF 1’970</span><small>Website, Grafiken, Google und Social Ads</small></dd></div>
           </dl>
           <a class="btn btn-primary" href="/portal/#registrieren">Jetzt bestellen</a>
         </div>
       </article>
     </div>
+    <p class="web-more">Weitere fertige Vorlagen ab CHF 650 für <a href="/branchen/versicherung-finanzen/">Versicherungen und Finanzen</a>, <a href="/branchen/immobilien/">Immobilien</a> und <a href="/branchen/praxis/">Praxen</a>.</p>
+  </div>
+</section>
+
+<section class="sec sec--sky s-pk" id="pakete" aria-labelledby="pk-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="pk-h">Pakete für deinen Start</h2>
+      <p class="intro">Drei bewährte Kombinationen aus unseren Leistungen. Du siehst jeden Einzelpreis, legst die Leistungen im Kundenportal in den Warenkorb und sparst bei der ersten Bestellung 20%.</p>
+    </div>
+    <div class="pk-grid">
+      <article class="pk">
+        <p class="pk-name">Online-Start</p>
+        <p class="pk-for">Für alle, die endlich eine gute Website wollen.</p>
+        <ul class="pk-list">
+          <li><span>Website-Vorlage für deine Branche</span><b>790</b></li>
+          <li><span>Grafikdesign-Paket</span><b>450</b></li>
+        </ul>
+        <div class="pk-sum"><span>Total</span><b class="price">CHF 1’240</b></div>
+        <p class="pk-new">Als Neukunde CHF 992</p>
+        <a class="btn btn-ghost" href="/portal/#registrieren">Paket starten</a>
+      </article>
+      <article class="pk pk-hi">
+        <p class="pk-badge">Unsere Empfehlung für 2027</p>
+        <p class="pk-name">Sichtbar in der Region</p>
+        <p class="pk-for">Website plus Werbung, die Kunden in deiner Umgebung erreicht.</p>
+        <ul class="pk-list">
+          <li><span>Website-Vorlage für deine Branche</span><b>790</b></li>
+          <li><span>Grafikdesign-Paket</span><b>450</b></li>
+          <li><span>Google Ads Setup</span><b>390</b></li>
+          <li><span>Social Media Ads Setup</span><b>340</b></li>
+        </ul>
+        <div class="pk-sum"><span>Total</span><b class="price">CHF 1’970</b></div>
+        <p class="pk-new">Als Neukunde CHF 1’576</p>
+        <a class="btn btn-primary" href="/portal/#registrieren">Paket starten</a>
+      </article>
+      <article class="pk">
+        <p class="pk-name">Komplett 2027</p>
+        <p class="pk-for">Für ein Jahr mit Plan: Website, SEO und 8 Wochen Kampagne.</p>
+        <ul class="pk-list">
+          <li><span>Website-Vorlage für deine Branche</span><b>790</b></li>
+          <li><span>Grafikdesign-Paket</span><b>450</b></li>
+          <li><span>SEO-Check und Optimierung</span><b>520</b></li>
+          <li><span>Wachstums-Kampagne, 8 Wochen</span><b>1’890</b></li>
+        </ul>
+        <div class="pk-sum"><span>Total</span><b class="price">CHF 3’650</b></div>
+        <p class="pk-new">Als Neukunde CHF 2’920</p>
+        <a class="btn btn-ghost" href="/portal/#registrieren">Paket starten</a>
+      </article>
+    </div>
+    <p class="pk-note">Alle Preise in CHF zzgl. MWST. Werbebudgets bei Google oder Meta zahlst du direkt an die Plattform. Der Neukundenrabatt gilt einmal für die erste Bestellung.</p>
   </div>
 </section>
 
@@ -1934,6 +2138,24 @@ body:has(dialog[open]){overflow:hidden}
   </div>
 </section>
 
+<section class="sec sec--white s-why" id="warum" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="why-h">Warum mit vertriebsportal.ch</h2>
+      <p class="intro">Eine Website allein bringt noch keine Kunden. Darum bauen wir alles auf ein Ziel hin: dass aus Besuchern Anfragen werden.</p>
+    </div>
+    <ul class="why-grid">
+      <li><span class="why-ico"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span><h3>Gebaut für Anfragen</h3><p>Jede Seite hat einen klaren nächsten Schritt: anrufen, Offerte anfragen, Termin buchen oder per WhatsApp schreiben.</p></li>
+      <li><span class="why-ico"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span><h3>Gefunden werden</h3><p>Seitentitel, Texte und Technik für Google sind in jeder Website angelegt. Auf Wunsch optimieren wir mit dem SEO-Check weiter.</p></li>
+      <li><span class="why-ico"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span><h3>Alles aus einer Hand</h3><p>Website, Google Ads, Social Media, Grafik und Video im gleichen Look. Ein Ansprechpartner statt fünf Dienstleister.</p></li>
+      <li><span class="why-ico"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg></span><h3>Festpreise in CHF</h3><p>Du weisst vor der Bestellung, was es kostet. Offerte und Rechnung kommen als PDF, ohne Stundenrechnung und ohne Abo.</p></li>
+      <li><span class="why-ico"><svg class="ico" aria-hidden="true"><use href="#i-web"/></svg></span><h3>Schneller dank Vorlagen</h3><p>Wir starten nicht bei null, sondern mit einer Vorlage für deine Branche. So bist du schneller online.</p></li>
+      <li><span class="why-ico"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span><h3>Messbar statt Bauchgefühl</h3><p>Mit Conversion-Tracking siehst du, welche Anzeigen und Seiten Anfragen bringen, und investierst gezielter.</p></li>
+    </ul>
+    <p class="why-honest"><strong>Ehrlich gesagt:</strong> Eine bestimmte Zahl an Kunden kann niemand seriös garantieren. Wir sorgen dafür, dass dein Auftritt bereit ist, Anfragen zu gewinnen, und dass du siehst, was wirkt.</p>
+  </div>
+</section>
+
 <section class="sec sec--navy s-flow" id="ablauf" aria-labelledby="flow-h">
   <div class="wrap flow-grid">
     <div class="fl-copy">
@@ -2075,11 +2297,17 @@ body:has(dialog[open]){overflow:hidden}
   <div class="wrap">
     <div class="cta">
       <div class="cta-copy">
-        <h2 id="cta-h">Deine erste Bestellung kostet 20% weniger.</h2>
-        <p>Der Rabatt wird für Neukunden automatisch im Warenkorb abgezogen. Du brauchst nur ein Konto, und das ist kostenlos.</p>
+        <p class="cta-kicker">Jahresende 2026</p>
+        <h2 id="cta-h">Startklar für 2027.</h2>
+        <p>Bestell jetzt, liefere uns deine Inhalte, und starte ins neue Jahr mit fertiger Website und Kampagne. Neukunden sparen 20% auf die erste Bestellung, die Rechnung erhältst du direkt bei der Bestellung.</p>
+        <ol class="cta-plan">
+          <li><b>Dezember</b><span>Bestellen und Inhalte liefern</span></li>
+          <li><b>Januar</b><span>Website geht online</span></li>
+          <li><b>Frühling</b><span>Kampagnen zur Saison</span></li>
+        </ol>
         <div class="cta-actions">
           <a class="btn btn-light btn-lg" href="/portal/#registrieren">Konto erstellen</a>
-          <a class="btn btn-line btn-lg" href="/portal/">Einloggen</a>
+          <a class="btn btn-line btn-lg" href="/ratgeber/marketing-kalender-2027/">Marketing-Kalender 2027</a>
         </div>
       </div>
       <div class="emb" aria-hidden="true">
@@ -2098,9 +2326,10 @@ body:has(dialog[open]){overflow:hidden}
       <p class="intro">Praktisches Wissen für KMU, kurz und verständlich. Weitere Artikel findest du im <a href="/ratgeber/">Ratgeber</a>.</p>
     </div>
     <div class="hub">
+      <a href="/ratgeber/marketing-kalender-2027/" style="--c:#b5577a"><span class="d-ico"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg></span><h3>Marketing-Kalender 2027 für KMU</h3><p>Die wichtigsten Termine und Saisons 2027, mit Plan pro Branche.</p><span class="tag">6 Minuten lesen</span></a>
       <a href="/ratgeber/was-kostet-eine-website/" style="--c:#0e5aa8"><span class="d-ico"><svg class="ico" aria-hidden="true"><use href="#i-web"/></svg></span><h3>Was kostet eine Website für KMU in der Schweiz?</h3><p>Wovon der Preis abhängt und welche laufenden Kosten dazukommen.</p><span class="tag">6 Minuten lesen</span></a>
       <a href="/ratgeber/google-ads-fuer-kmu/" style="--c:#1f7a4d"><span class="d-ico"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span><h3>Google Ads für KMU: so startest du richtig</h3><p>Suchbegriffe, Region, Landingpage und Tracking in 6 Schritten.</p><span class="tag">7 Minuten lesen</span></a>
-      <a href="/ratgeber/website-checkliste-kmu/" style="--c:#b4781a"><span class="d-ico"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><h3>Website-Checkliste: 12 Punkte für mehr Anfragen</h3><p>Prüfe deine eigene Website in wenigen Minuten.</p><span class="tag">5 Minuten lesen</span></a>
+
     </div>
   </div>
 </section>
@@ -2172,10 +2401,11 @@ body:has(dialog[open]){overflow:hidden}
       <nav class="ftr-col" aria-label="Branchen">
         <p class="ftr-h">Branchen</p>
         <a href="/branchen/handwerk/">Handwerk</a>
+        <a href="/branchen/coiffeur-barbershop/">Coiffeur und Barbershop</a>
+        <a href="/branchen/cafe-gastronomie/">Cafés und Gastronomie</a>
+        <a href="/branchen/kosmetikstudio/">Kosmetikstudios</a>
+        <a href="/branchen/autohandel/">Autohaus und Occasionen</a>
         <a href="/branchen/autogarage/">Autogaragen</a>
-        <a href="/branchen/praxis/">Praxen</a>
-        <a href="/branchen/agentur/">Agenturen</a>
-        <a href="/branchen/dienstleister/">Dienstleister</a>
         <a href="/branchen/">Alle Branchen</a>
       </nav>
       <nav class="ftr-col" aria-label="Wissen und Portal">
