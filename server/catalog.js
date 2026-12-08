@@ -5,14 +5,22 @@
  * Die Werte spiegeln bewusst den Katalog aus public/index.html.
  */
 
-const LEAD_PRODUCTS = {
-  lp1: { name: 'Krankenkassen-Leads', price: 35, minQty: 10, unit: 'pro Lead' },
-  lp2: { name: 'Hypotheken-Leads', price: 55, minQty: 10, unit: 'pro Lead' },
-  lp3: { name: 'Immobilien-Käufer-Leads', price: 60, minQty: 5, unit: 'pro Lead' },
-  lp4: { name: 'Edelmetall-Investment-Leads', price: 70, minQty: 5, unit: 'pro Lead' },
-  lp5: { name: 'Krypto-Trading-Leads', price: 65, minQty: 5, unit: 'pro Lead' },
-  lp6: { name: 'KMU-Versicherungs-Leads', price: 80, minQty: 5, unit: 'pro Lead' },
+// Pakete aus Einzelleistungen (Preis = Summe der Einzelpreise).
+const PACKAGE_PRODUCTS = {
+  pk1: { name: 'Paket «Online-Start»', price: 1240, unit: 'Pauschal',
+    includes: 'Website-Vorlage für deine Branche, Grafikdesign-Paket' },
+  pk2: { name: 'Paket «Sichtbar in der Region»', price: 1970, unit: 'Pauschal',
+    includes: 'Website-Vorlage für deine Branche, Grafikdesign-Paket, Google Ads Setup, Social Media Ads Setup' },
+  pk3: { name: 'Paket «Komplett 2027»', price: 3650, unit: 'Pauschal',
+    includes: 'Website-Vorlage für deine Branche, Grafikdesign-Paket, SEO-Check & Optimierung, Wachstums-Kampagne (8 Wochen)' },
 };
+
+// Branchen, für die ein Paket bestellt werden kann.
+const PACKAGE_BRANCHEN = [
+  'Handwerk', 'Coiffeur und Barbershop', 'Cafés und Gastronomie', 'Kosmetikstudio',
+  'Autohaus und Occasionen', 'Autogarage', 'Agentur', 'Dienstleister', 'Praxis',
+  'Immobilien', 'Versicherung und Finanzen', 'Andere Branche',
+];
 
 const CAMPAIGN_PRODUCTS = {
   cp1: { name: 'Starter-Kampagne', price: 890, unit: 'Pauschal' },
@@ -40,7 +48,7 @@ const SERVICE_PRODUCTS = {
 };
 
 const CATEGORIES = {
-  lead: { label: 'Leads', products: LEAD_PRODUCTS },
+  paket: { label: 'Paket', products: PACKAGE_PRODUCTS },
   kampagne: { label: 'Kampagne', products: CAMPAIGN_PRODUCTS },
   landingpage: { label: 'Landingpage', products: LANDINGPAGE_PRODUCTS },
   service: { label: 'Marketingservice', products: SERVICE_PRODUCTS },
@@ -67,4 +75,4 @@ function budgetBasePrice(budget) {
   return BUDGET_BASE_PRICE[budget] || 500;
 }
 
-module.exports = { lookupProduct, budgetBasePrice, CATEGORIES };
+module.exports = { lookupProduct, budgetBasePrice, CATEGORIES, PACKAGE_BRANCHEN };

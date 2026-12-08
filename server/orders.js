@@ -1,6 +1,6 @@
 const express = require('express');
 const db = require('./db');
-const { lookupProduct, budgetBasePrice } = require('./catalog');
+const { lookupProduct, budgetBasePrice, PACKAGE_BRANCHEN } = require('./catalog');
 const { buildOfferPdf, buildInvoicePdf } = require('./pdf');
 const { sendMail, smtpConfigured } = require('./mailer');
 const { requireAuth } = require('./auth');
@@ -10,6 +10,7 @@ router.use(requireAuth);
 
 const MAX_ITEMS_PER_ORDER = 30;
 const FIRST_ORDER_DISCOUNT_PERCENT = 20;
+const TERMS_VERSION = '2026-11';
 
 function resolveItem(raw) {
   const category = String(raw.category || '');
@@ -23,7 +24,7 @@ function resolveItem(raw) {
     const title = `${br} Kampagne – ${tk}`;
     const description = [
       `Kampagnenziel: ${ziel}`,
-      `Gewünschte Anzahl Leads: ${anzahl}`,
+      `Umfang: ${anzahl}`,
       `Zeitraum: ${zeitraum}`,
       Array.isArray(zusatz) && zusatz.length ? `Zusatzleistungen: ${zusatz.join(', ')}` : null,
       `Unternehmen: ${firma}`,
@@ -46,10 +47,16 @@ function resolveItem(raw) {
   if (product.minQty && quantity < product.minQty) {
     return { error: `${product.name}: Mindestbestellmenge ${product.minQty}` };
   }
+  let description = `${product.categoryLabel} · ${product.unit}`;
+  if (category === 'paket') {
+    const variant = String(raw.variant || '');
+    if (!PACKAGE_BRANCHEN.includes(variant)) return { error: 'Bitte wähle die Branche für dein Paket.' };
+    description = `Paket · Branche: ${variant} · Enthält: ${product.includes}`;
+  }
   const total = Math.round(product.price * quantity * 100) / 100;
   return {
     category, productId, title: product.name,
-    description: `${product.categoryLabel} · ${product.unit}`,
+    description,
     quantity, unitPrice: product.price, total,
   };
 }
@@ -162,6 +169,10 @@ router.post('/', async (req, res, next) => {
     const billing = resolveBilling(req.body.billing);
     if (billing.error) return res.status(400).json({ error: billing.error });
 
+    if (req.body.acceptTerms !== true) {
+      return res.status(400).json({ error: 'Bitte bestätige die Rechtlichen Hinweise und die Datenschutzerklärung.' });
+    }
+
     const listSubtotal = Math.round(items.reduce((s, it) => s + it.total, 0) * 100) / 100;
 
     const { rows: countRows } = await db.query('SELECT COUNT(*)::int AS n FROM orders WHERE user_id = $1', [req.user.id]);
@@ -177,9 +188,9 @@ router.post('/', async (req, res, next) => {
     );
 
     const orderInsert = await db.query(
-      `INSERT INTO orders (user_id, status, subtotal, discount_percent, discount_amount, currency, billing_street, billing_zip, billing_city, billing_country, billing_phone)
-       VALUES ($1, 'Bestellung eingegangen', $2, $3, $4, 'CHF', $5, $6, $7, $8, $9) RETURNING *`,
-      [req.user.id, subtotal, discountPercent, discountAmount, billing.street, billing.zip, billing.city, billing.country, billing.phone]
+      `INSERT INTO orders (user_id, status, subtotal, discount_percent, discount_amount, currency, billing_street, billing_zip, billing_city, billing_country, billing_phone, terms_accepted_at, terms_version)
+       VALUES ($1, 'Bestellung eingegangen', $2, $3, $4, 'CHF', $5, $6, $7, $8, $9, now(), $10) RETURNING *`,
+      [req.user.id, subtotal, discountPercent, discountAmount, billing.street, billing.zip, billing.city, billing.country, billing.phone, TERMS_VERSION]
     );
     const orderRow = orderInsert.rows[0];
 
@@ -222,14 +233,16 @@ router.post('/', async (req, res, next) => {
           `Hallo ${req.user.name}\n\nVielen Dank für deine Bestellung über vertriebsportal.ch:\n${itemLines}\n\n` +
           discountLine +
           `Im Anhang findest du die Offerte (${offerNumber}) sowie die Rechnung (${invoiceNumber}) über CHF ${Number(order.subtotal).toFixed(2)} zzgl. MWST.\n` +
-          `Bestellte Leads werden separat für dich zusammengestellt und in deinem Portal unter "Meine Aufträge" bereitgestellt.\n\n` +
+          `Den Stand deiner Aufträge siehst du jederzeit im Portal unter "Meine Aufträge". Wir melden uns für die nächsten Schritte bei dir.\n` +
+          `Es gelten unsere Rechtlichen Hinweise: https://vertriebsportal.ch/#rechtliches\n\n` +
           `Freundliche Grüsse\nvertriebsportal.ch`,
         html:
           `<p>Hallo ${escapeHtml(req.user.name)}</p>` +
           `<p>Vielen Dank für deine Bestellung über vertriebsportal.ch:</p><ul>${itemLinesHtml}</ul>` +
           discountLineHtml +
           `<p>Im Anhang findest du die Offerte (${offerNumber}) sowie die Rechnung (${invoiceNumber}) über CHF ${Number(order.subtotal).toFixed(2)} zzgl. MWST.</p>` +
-          `<p>Bestellte Leads werden separat für dich zusammengestellt und in deinem Portal unter "Meine Aufträge" bereitgestellt.</p>` +
+          `<p>Den Stand deiner Aufträge siehst du jederzeit im Portal unter "Meine Aufträge". Wir melden uns für die nächsten Schritte bei dir.</p>` +
+          `<p>Es gelten unsere <a href="https://vertriebsportal.ch/#rechtliches">Rechtlichen Hinweise</a>.</p>` +
           `<p>Freundliche Grüsse<br>vertriebsportal.ch</p>`,
         attachments: [
           { filename: `Offerte-${offerNumber}.pdf`, content: offerPdf, contentType: 'application/pdf' },

@@ -146,8 +146,8 @@ function buildOfferPdf(order, user) {
     doc.text(
       `Dieses Angebot ist gültig bis ${fmtDate(validUntil)}. Mit dem Absenden deiner Bestellung im Kundenportal hast ` +
       'du diese Leistungen bereits verbindlich bestellt; die zugehörige Rechnung findest du als separates Dokument ' +
-      'im Anhang dieser E-Mail. Bestellte Leads werden separat für dich zusammengestellt und in deinem Portal ' +
-      'bereitgestellt.',
+      'im Anhang dieser E-Mail. Den Stand deiner Aufträge siehst du im Kundenportal. Es gelten die Rechtlichen ' +
+      'Hinweise auf vertriebsportal.ch.',
       50, y, { width: 495 }
     );
 
