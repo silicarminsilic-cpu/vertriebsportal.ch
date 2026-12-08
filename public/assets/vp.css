@@ -604,6 +604,20 @@ body:has(dialog[open]){overflow:hidden}
   .year{grid-template-columns:1fr}
 }
 
+.pk-start{
+  position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;
+  margin-bottom:34px;padding:28px 32px;border-radius:24px;color:#fff;background:linear-gradient(110deg,#d9481f 0%,#c92a5c 50%,#5f2fc0 100%);
+  box-shadow:0 30px 50px -30px rgba(123,63,228,.6);
+}
+.pk-start::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.14)}
+.pk-start-k{font-weight:600;opacity:.9}
+.pk-start-h{margin-top:6px;font:700 clamp(1.35rem,1rem + 1vw,1.75rem)/1.2 var(--font-display);letter-spacing:-.02em}
+.pk-start-t{margin-top:8px;max-width:44em;opacity:.95}
+.pk-start-buy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.pk-start-p{font:700 2.6rem/1 var(--font-display);letter-spacing:-.03em}
+.pk-start-s{font-size:14px;opacity:.9;margin-bottom:10px}
+@media (max-width:720px){.pk-start{grid-template-columns:1fr;padding:24px}.pk-start-buy{align-items:flex-start}}
+
 /* =====================================================================
    BEWEGUNG
    Nur dort, wo sie etwas zeigt: die Balken wachsen, die Ebenen landen.

@@ -1089,6 +1089,7 @@ const BRANCHEN = [
    MARKTPLATZ — Pakete / Kampagnen / Services / Termine
 ===================================================================== */
 const PACKAGES = [
+  {id:'pk0', name:'Website-Start 2027', price:350, start:true, noDiscount:true, desc:'Deine Website zum Einstiegspreis: einmalig, ohne Abo.', items:[['Branchen-Vorlage als einseitige Website','inkl.'],['Logo, Farben, Texte und Kontaktdaten','inkl.'],['Kontaktformular, für Handy optimiert','inkl.'],['Google-Grundlagen','inkl.']]},
   {id:'pk1', name:'Online-Start', price:1240, desc:'Für alle, die endlich eine gute Website wollen.', items:[['Website-Vorlage für deine Branche',790],['Grafikdesign-Paket',450]]},
   {id:'pk2', name:'Sichtbar in der Region', price:1970, hi:true, desc:'Website plus Werbung, die Kunden in deiner Umgebung erreicht.', items:[['Website-Vorlage für deine Branche',790],['Grafikdesign-Paket',450],['Google Ads Setup',390],['Social Media Ads Setup',340]]},
   {id:'pk3', name:'Komplett 2027', price:3650, desc:'Für ein Jahr mit Plan: Website, SEO und 8 Wochen Kampagne.', items:[['Website-Vorlage für deine Branche',790],['Grafikdesign-Paket',450],['SEO-Check & Optimierung',520],['Wachstums-Kampagne, 8 Wochen',1890]]},
@@ -1188,12 +1189,12 @@ function clearCart(){
 }
 function cartCount(){ return cart.reduce((s,c)=>s+c.quantity,0); }
 function cartTotal(){ return cart.reduce((s,c)=>s+c.unitPrice*c.quantity,0); }
-function addToCart(category, productId, title, unitPrice, unit, quantity, minQty, variant){
+function addToCart(category, productId, title, unitPrice, unit, quantity, minQty, variant, noDiscount){
   quantity = Math.max(minQty||1, quantity||1);
   const key = cartKey(category, productId, variant);
   const existing = cart.find(c=>c.key===key);
   if(existing){ existing.quantity += quantity; }
-  else{ cart.push({key, category, productId, title, unitPrice, unit, quantity, minQty: minQty||1, variant: variant||''}); }
+  else{ cart.push({key, category, productId, title, unitPrice, unit, quantity, minQty: minQty||1, variant: variant||'', noDiscount: !!noDiscount}); }
   saveCart();
   updateCartBadge();
   showToast(`${title} in den Warenkorb gelegt`);
@@ -2036,7 +2037,7 @@ function buyPackage(productId){
   const sel = document.getElementById('pkg-branche-'+productId);
   const branche = sel ? sel.value : '';
   if(!branche){ showToast('Bitte wähle zuerst deine Branche.'); return; }
-  addToCart('paket', productId, `Paket «${p.name}» – ${branche}`, p.price, 'Pauschal', 1, 1, branche);
+  addToCart('paket', productId, `${p.start ? p.name : 'Paket «'+p.name+'»'} – ${branche}`, p.price, p.start ? 'Einmalig' : 'Pauschal', 1, 1, branche, p.noDiscount);
 }
 
 function buyCampaign(productId){
@@ -2202,13 +2203,14 @@ function packageCard(p){
   const opts = PACKAGE_BRANCHEN.map(b=>`<option value="${escapeAttr(b)}">${escapeHtml(b)}</option>`).join('');
   return `<div class="shop-card pkg-card"${p.hi?' style="box-shadow:0 0 0 2px var(--accent, #4b94e3);"':''}>
     <div class="shop-card-top">
-      <span class="tag tag-blue"><span class="tdot"></span>${p.hi?'Empfehlung für 2027':'Paket'}</span>
+      <span class="tag tag-blue"><span class="tdot"></span>${p.start?'Einstiegsangebot':(p.hi?'Empfehlung für 2027':'Paket')}</span>
       <span class="price-tag">CHF ${fmtMoney(p.price)}</span>
     </div>
     <div class="shop-card-title">${escapeHtml(p.name)}</div>
     <div class="shop-card-desc">${escapeHtml(p.desc)}</div>
-    <ul class="pkg-list">${p.items.map(([n,pr])=>`<li><span>${escapeHtml(n)}</span><span>CHF ${fmtMoney(pr)}</span></li>`).join('')}</ul>
-    ${eligible ? `<div class="pkg-new">Als Neukunde CHF ${fmtMoney(Math.round(p.price*(100-FIRST_ORDER_DISCOUNT_PERCENT))/100)}</div>` : ''}
+    <ul class="pkg-list">${p.items.map(([n,pr])=>`<li><span>${escapeHtml(n)}</span><span>${typeof pr==='number' ? 'CHF '+fmtMoney(pr) : escapeHtml(pr)}</span></li>`).join('')}</ul>
+    ${p.noDiscount ? `<div class="pkg-new">Aktionspreis, einmalig, ohne Abo · kein zusätzlicher Rabatt · Domain und Hosting nicht inbegriffen</div>` : ''}
+    ${eligible && !p.noDiscount ? `<div class="pkg-new">Als Neukunde CHF ${fmtMoney(Math.round(p.price*(100-FIRST_ORDER_DISCOUNT_PERCENT))/100)}</div>` : ''}
     <select id="pkg-branche-${p.id}" aria-label="Branche wählen"><option value="">Deine Branche wählen</option>${opts}</select>
     <button class="btn btn-blue buy-package-btn" style="width:100%;justify-content:center;" data-id="${p.id}">${icSvg('cart',14)} Paket in den Warenkorb</button>
   </div>`;
@@ -2330,7 +2332,8 @@ function renderWarenkorb(){
   }
   const total = cartTotal();
   const eligible = isFirstOrderEligible();
-  const discountAmount = eligible ? Math.round(total * (FIRST_ORDER_DISCOUNT_PERCENT/100) * 100) / 100 : 0;
+  const discountable = cart.filter(c=>!c.noDiscount).reduce((s,c)=>s+c.unitPrice*c.quantity,0);
+  const discountAmount = eligible ? Math.round(discountable * (FIRST_ORDER_DISCOUNT_PERCENT/100) * 100) / 100 : 0;
   const netTotal = Math.round((total - discountAmount) * 100) / 100;
   return `
     ${firstOrderBanner()}
