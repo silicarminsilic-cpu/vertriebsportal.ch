@@ -30,11 +30,12 @@ if (smtpConfigured) {
 
 const MAIL_FROM = process.env.MAIL_FROM || 'vertriebsportal.ch <no-reply@vertriebsportal.ch>';
 
-async function sendMail({ to, bcc, subject, text, html, attachments }) {
+async function sendMail({ to, bcc, replyTo, subject, text, html, attachments }) {
   return transporter.sendMail({
     from: MAIL_FROM,
     to,
     bcc: bcc || undefined,
+    replyTo: replyTo || undefined,
     subject,
     text,
     html,
