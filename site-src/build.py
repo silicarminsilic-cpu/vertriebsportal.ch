@@ -26,10 +26,26 @@ from content.leistungen import LEISTUNGEN as L_ALT  # noqa: E402
 from content.ratgeber import ARTIKEL as A_ALT, REGION  # noqa: E402
 from content.extra import LEISTUNGEN_NEU, ARTIKEL_NEU  # noqa: E402
 from content.produkte import KATEGORIEN, ERGAENZEND, KAMPAGNEN, PAKETE, PRODUKTE, BEISPIELE, GRUPPEN  # noqa: E402
+from content.seo2027 import CLUSTER, CLUSTER_ALT, LEISTUNG_UPDATES, ARTIKEL_SEO, GLOSSAR  # noqa: E402
 
 BRANCHEN = alle()
 LEISTUNGEN = L_ALT[:1] + LEISTUNGEN_NEU + L_ALT[1:]
-ARTIKEL = A_ALT + ARTIKEL_NEU
+for _l in LEISTUNGEN:
+    _u = LEISTUNG_UPDATES.get(_l["slug"], {})
+    for _k in ("title", "desc", "h1"):
+        if _k in _u:
+            _l[_k] = _u[_k]
+    _l["sections"] = list(_l["sections"]) + _u.get("sections_add", [])
+    _l["faq"] = list(_l["faq"]) + _u.get("faq_add", [])
+ARTIKEL = A_ALT + ARTIKEL_NEU + ARTIKEL_SEO
+CL = {c["id"]: c for c in CLUSTER}
+for _a in ARTIKEL:
+    _a.setdefault("cluster", CLUSTER_ALT.get(_a["slug"], "strategie"))
+    _a.setdefault("leistung", CL[_a["cluster"]]["leistung"])
+    _a.setdefault("produkte", None)
+    _a.setdefault("kurz", "")
+GLOSSAR_PATH = "/ratgeber/marketing-glossar/"
+
 SITE = "https://vertriebsportal.ch"
 TODAY = "2026-12-13"
 ORG_ID = SITE + "/#org"
@@ -219,6 +235,8 @@ def footer():
     leist = [(l["name"], f"/leistungen/{l['slug']}/") for l in LEISTUNGEN]
     br = [(b["name"], f"/branchen/{b['slug']}/") for b in BRANCHEN[:7]] + [("Alle Branchen", "/branchen/")]
     wissen = [("Produkte", "/produkte/"), ("Pakete & Kampagnen", "/pakete/"), ("Ratgeber", "/ratgeber/"),
+              ("KI im Marketing", "/ratgeber/ki-marketing-kmu-schweiz/"), ("Leads kaufen oder generieren?", "/ratgeber/leads-kaufen-schweiz/"),
+              ("Marketing-Glossar", "/ratgeber/marketing-glossar/"),
               ("Liechtenstein und Ostschweiz", "/webdesign-liechtenstein/"), ("Projektanfrage", "/anfrage/"),
               ("Kundenportal", "/portal/")]
     return f'''<footer class="ftr"><div class="wrap"><div class="ftr-top">
@@ -380,7 +398,7 @@ def home():
 <div id="faq"><h2>Häufige Fragen</h2><div class="faq">{"".join(f'<details><summary>{e(q)}</summary><div class="fa"><p>{a}</p></div></details>' for q, a in faq)}</div></div></div></section>'''
 
     rat = "".join(f'''<a class="card rcard" href="/ratgeber/{a["slug"]}/"><span class="tag">{a["minutes"]} Min. Lesezeit</span><h3>{e(a["h1"])}</h3><p>{e(a["lead"])}</p><span class="link-arrow" style="margin-top:auto">Lesen</span></a>'''
-                  for a in [ARTIKEL[1], ARTIKEL_NEU[0], ARTIKEL_NEU[1]])
+                  for a in [ARTIKEL[1], ARTIKEL_SEO[0], ARTIKEL_SEO[3]])
     ratgeber = f'''<section class="sec-s sec--bg"><div class="wrap"><div class="sec-head sec-head--row"><div><h2>Ratgeber für KMU-Marketing</h2></div>
 <a class="link-arrow" href="/ratgeber/">Alle Artikel</a></div><div class="grid g3">{rat}</div></div></section>'''
 
@@ -390,8 +408,8 @@ def home():
          "itemOffered": {"@type": "Service", "name": p["name"]}} for p in P.values()]}
     graph = [faq_ld(faq), {"@type": "WebPage", "@id": SITE + "/#webpage", "url": SITE + "/", "name": "Marketing & Webdesign für KMU Schweiz",
                            "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": ORG_ID}, "mainEntity": catalog_ld}]
-    shell("/", "Marketing & Webdesign für KMU Schweiz | vertriebsportal.ch",
-          "Professionelle Websites ab CHF 350, Google Ads, Social Media Marketing und Leadgenerierung für Schweizer KMU. Marketingprodukte entdecken und zum Festpreis bestellen.",
+    shell("/", "Marketing Schweiz für KMU: Websites, Ads & Leads | vertriebsportal.ch",
+          "Marketing für Schweizer KMU: Websites ab CHF 350, Google Ads, Social Media, SEO und Leadgenerierung zum Festpreis in CHF. Digitales Marketing einfach online bestellen.",
           body, graph, mcta=MCTA)
 
 
@@ -628,6 +646,13 @@ def branchen_pages():
 
 
 # ------------------------------------------------------------------ Leistungen
+def ratgeber_block(arts, title="Ratgeber zum Thema"):
+    if not arts:
+        return ""
+    cards = "".join(f'''<a class="card" href="/ratgeber/{a["slug"]}/"><span class="tag" style="align-self:flex-start;margin-bottom:12px">{a["minutes"]} Min. Lesezeit</span><h3>{e(a["h1"])}</h3><span class="link-arrow" style="margin-top:auto">Lesen</span></a>''' for a in arts[:6])
+    return f'<section class="sec-s sec--bg"><div class="wrap"><div class="sec-head"><h2>{e(title)}</h2></div><div class="grid g3">{cards}</div></div></section>'
+
+
 def leistungen_pages():
     for l in LEISTUNGEN:
         path = f"/leistungen/{l['slug']}/"
@@ -647,6 +672,7 @@ def leistungen_pages():
 <section class="sec-s sec--bg"><div class="wrap"><div class="prose"><h2>Gut zu wissen</h2>{secs}<p class="note">Stand: Dezember 2026 · Verantwortlich: Esche Consulting GmbH, Vaduz</p></div></div></section>'''
                 + products_block(LEISTUNG_PRODUKTE.get(l["slug"], [])[:3], "Direkt bestellen")
                 + faq_html(l["faq"])
+                + ratgeber_block([a for a in ARTIKEL if a["leistung"] == l["slug"] or CL[a["cluster"]]["leistung"] == l["slug"]])
                 + rel_links("Für deine Branche", [(b["name"], f"/branchen/{b['slug']}/", b["icon"]) for b in BRANCHEN])
                 + rel_links("Weitere Leistungen", [(x["name"], f"/leistungen/{x['slug']}/", x["icon"]) for x in others], True)
                 + final_cta())
@@ -674,23 +700,54 @@ def ratgeber_pages():
         cr = [("Startseite", "/"), ("Ratgeber", "/ratgeber/"), (a["h1"], path)]
         heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', a["body"])
         toc = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in heads)
-        others = [x for x in ARTIKEL if x["slug"] != a["slug"]][:5]
-        body = (page_hero(cr, a["h1"], a["lead"], "", f'<p class="ph-who">{a["minutes"]} Minuten Lesezeit · Aktualisiert: Dezember 2026 · Redaktion vertriebsportal.ch</p>', ctas=False)
-                + f'<section class="sec-s"><div class="wrap"><article class="prose"><nav class="toc" aria-label="Inhalt"><p>Inhalt</p><ol>{toc}</ol></nav>{a["body"]}</article></div></section>'
+        others = [x for x in ARTIKEL if x["slug"] != a["slug"] and x["cluster"] == a["cluster"]]
+        others += [x for x in ARTIKEL if x["slug"] != a["slug"] and x not in others][:max(0, 6 - len(others))]
+        lz = next(x for x in LEISTUNGEN if x["slug"] == a["leistung"])
+        cl = CL[a["cluster"]]
+        kurz = f'<aside class="kurz" aria-label="Kurz gesagt"><p class="kurz-h">Kurz gesagt</p><p>{e(a["kurz"])}</p></aside>' if a["kurz"] else ""
+        hub = (f'<aside class="hub-box"><div><span class="small mut">Passende Leistung</span><p class="hub-t">{e(lz["name"])}</p>'
+               f'<p class="mut" style="margin:0">{e(lz["short"])}</p></div><a class="btn btn-secondary btn-s" href="/leistungen/{lz["slug"]}/">Zur Leistung</a></aside>')
+        meta = f'<p class="ph-who"><a href="/ratgeber/#{cl["id"]}">{e(cl["name"])}</a> · {a["minutes"]} Minuten Lesezeit · Aktualisiert: Dezember 2026 · Redaktion vertriebsportal.ch</p>'
+        body = (page_hero(cr, a["h1"], a["lead"], "", meta, ctas=False)
+                + f'<section class="sec-s"><div class="wrap"><article class="prose">{kurz}<nav class="toc" aria-label="Inhalt"><p>Inhalt</p><ol>{toc}</ol></nav>{a["body"]}{hub}</article></div></section>'
                 + faq_html(a["faq"])
-                + rel_links("Weiterlesen", [(x["h1"], f"/ratgeber/{x['slug']}/", x["icon"]) for x in others], True)
+                + (products_block(a["produkte"], "Passende Produkte zum Festpreis") if a["produkte"] else "")
+                + rel_links("Weiterlesen", [(x["h1"], f"/ratgeber/{x['slug']}/", x["icon"]) for x in others[:6]] + [("Marketing-Glossar", GLOSSAR_PATH, "i-doc")], True)
                 + final_cta())
         graph = [crumbs_ld(cr), faq_ld(a["faq"]), {"@type": "Article", "headline": a["h1"], "description": a["desc"], "inLanguage": "de-CH",
-                                                    "datePublished": "2026-12-07" if a in A_ALT else TODAY, "dateModified": TODAY,
+                                                    "datePublished": "2026-12-07" if a in A_ALT else ("2026-12-13" if a in ARTIKEL_NEU else TODAY), "dateModified": TODAY,
+                                                    "articleSection": cl["name"],
                                                     "mainEntityOfPage": SITE + path, "image": SITE + "/og-image.png", "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}}]
         shell(path, a["title"], a["desc"], body, graph, "ratgeber", "article")
-    cards = "".join(f'''<a class="card" href="/ratgeber/{a["slug"]}/"><span class="tag" style="align-self:flex-start;margin-bottom:12px">{a["minutes"]} Min. Lesezeit</span><h2 style="font-size:21px">{e(a["h1"])}</h2><p>{e(a["lead"])}</p><span class="link-arrow" style="margin-top:auto">Lesen</span></a>''' for a in ARTIKEL)
-    body = (page_hero([("Startseite", "/"), ("Ratgeber", "/ratgeber/")], "Ratgeber für KMU-Marketing",
-                      "Praktisches Wissen für KMU in der Schweiz: Website-Kosten, Google Ads, Neukundengewinnung, Leadgenerierung und Marketingbudget.", ctas=False)
-            + f'<section class="sec-s"><div class="wrap"><div class="grid g3">{cards}</div></div></section>' + final_cta())
-    shell("/ratgeber/", "Ratgeber: Website, Google Ads und Marketing für KMU | vertriebsportal.ch",
-          "Ratgeber für KMU in der Schweiz: Was kostet eine Website, Google Ads Schritt für Schritt, neue Kunden gewinnen, Leadgenerierung und Marketingbudget.",
-          body, [crumbs_ld([("Startseite", "/"), ("Ratgeber", "/ratgeber/")])], "ratgeber")
+    jump = "".join(f'<a href="#{c["id"]}">{e(c["name"])}</a>' for c in CLUSTER) + f'<a href="{GLOSSAR_PATH}">Glossar</a>'
+    secs = ""
+    for i, c in enumerate(CLUSTER):
+        arts = [a for a in ARTIKEL if a["cluster"] == c["id"]]
+        lz = next(x for x in LEISTUNGEN if x["slug"] == c["leistung"])
+        cards = "".join(f'''<a class="card" href="/ratgeber/{a["slug"]}/"><span class="tag" style="align-self:flex-start;margin-bottom:12px">{a["minutes"]} Min. Lesezeit</span><h3>{e(a["h1"])}</h3><p>{e(a["lead"])}</p><span class="link-arrow" style="margin-top:auto">Lesen</span></a>''' for a in arts)
+        secs += f'''<section class="sec-s{" sec--bg" if i % 2 else ""}" id="{c["id"]}"><div class="wrap"><div class="sec-head sec-head--row"><div><h2>{e(c["name"])}</h2><p>{e(c["text"])}</p></div>
+<a class="link-arrow" href="/leistungen/{lz["slug"]}/">{e(lz["name"])}</a></div><div class="grid g3">{cards}</div></div></section>'''
+    body = (page_hero([("Startseite", "/"), ("Ratgeber", "/ratgeber/")], "Ratgeber für Marketing, Websites und Leads in der Schweiz",
+                      "Praktisches Wissen für KMU: Website-Kosten, Google Ads, Sichtbarkeit bei Google und in KI-Antworten, Leadgenerierung, Vertrieb und KI im Marketing.", ctas=False)
+            + f'<nav class="subnav" aria-label="Themen"><div class="wrap">{jump}</div></nav>' + secs
+            + rel_links("Begriffe nachschlagen", [("Marketing-Glossar: CPC, Lead, SEO und mehr", GLOSSAR_PATH, "i-doc")]) + final_cta())
+    items = [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/ratgeber/{a['slug']}/", "name": a["h1"]} for i, a in enumerate(ARTIKEL)]
+    shell("/ratgeber/", "Ratgeber Marketing, Websites & Leads Schweiz | vertriebsportal.ch",
+          "Ratgeber für KMU in der Schweiz: Website-Kosten, Google Ads, Sichtbarkeit bei Google und in KI-Antworten, Leads, Vertrieb digitalisieren und KI im Marketing.",
+          body, [crumbs_ld([("Startseite", "/"), ("Ratgeber", "/ratgeber/")]), {"@type": "ItemList", "itemListElement": items}], "ratgeber")
+
+    # Glossar
+    cr = [("Startseite", "/"), ("Ratgeber", "/ratgeber/"), ("Marketing-Glossar", GLOSSAR_PATH)]
+    slugify = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower().replace("ä", "ae").replace("ö", "oe").replace("ü", "ue")).strip("-")
+    dl = "".join(f'<div class="gl" id="{slugify(t)}"><dt>{e(t)}</dt><dd>{e(d)}</dd></div>' for t, d in sorted(GLOSSAR, key=lambda x: x[0].lower()))
+    body = (page_hero(cr, "Marketing-Glossar für KMU", "Die wichtigsten Begriffe aus Online-Marketing, Werbung, SEO und Leadgenerierung, kurz und verständlich erklärt.", ctas=False)
+            + f'<section class="sec-s"><div class="wrap"><div class="prose"><dl class="glossar">{dl}</dl></div></div></section>'
+            + rel_links("Vertiefen", [(a["h1"], f"/ratgeber/{a['slug']}/", a["icon"]) for a in ARTIKEL_SEO[:6]], True) + final_cta())
+    terms = {"@type": "DefinedTermSet", "name": "Marketing-Glossar für KMU", "url": SITE + GLOSSAR_PATH,
+             "hasDefinedTerm": [{"@type": "DefinedTerm", "name": t, "description": d, "url": f"{SITE}{GLOSSAR_PATH}#{slugify(t)}"} for t, d in GLOSSAR]}
+    shell(GLOSSAR_PATH, "Marketing-Glossar: Begriffe einfach erklärt | vertriebsportal.ch",
+          "Marketing-Glossar für KMU: Lead, Conversion, CPC, CPL, SEO, SEA, Landingpage, Retargeting, KI-Übersicht und weitere Begriffe kurz und verständlich erklärt.",
+          body, [crumbs_ld(cr), terms], "ratgeber")
 
     r = REGION
     path = f"/{r['slug']}/"
@@ -765,6 +822,15 @@ def main():
     prio = lambda u: "1.0" if u == "/" else ("0.9" if u in ("/produkte/", "/pakete/") else ("0.8" if u.count("/") == 2 else "0.7"))
     sm = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><priority>{prio(u)}</priority></url>\n" for u in urls)
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + sm + "</urlset>\n", encoding="utf-8")
+    llms = ["# vertriebsportal.ch", "",
+            "> Websites, Online-Marketing und digitale Kundengewinnung für KMU in der Schweiz und Liechtenstein, zu Festpreisen in CHF. Ein Angebot der Esche Consulting GmbH, Vaduz. Keine Leads zum Kauf, keine Erfolgsgarantie.", "",
+            "## Produkte und Preise (CHF, zzgl. MWST)"]
+    llms += [f"- [{p['name']}]({SITE}{purl(p)}): {chf(p['price'])} {unit_txt(p)}. {p['nutzen']}" for p in P.values()]
+    llms += ["", "## Leistungen"] + [f"- [{l['name']}]({SITE}/leistungen/{l['slug']}/): {l['desc']}" for l in LEISTUNGEN]
+    llms += ["", "## Branchen"] + [f"- [{b['name']}]({SITE}/branchen/{b['slug']}/)" for b in BRANCHEN]
+    llms += ["", "## Ratgeber"] + [f"- [{a['h1']}]({SITE}/ratgeber/{a['slug']}/): {a['desc']}" for a in ARTIKEL]
+    llms += ["", "## Kontakt", "- Esche Consulting GmbH, Städtle 35, 9490 Vaduz, Liechtenstein", "- +423 798 77 33, support@vertriebsportal.ch", f"- Projektanfrage: {SITE}/anfrage/", ""]
+    (OUT / "llms.txt").write_text("\n".join(llms), encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     print(f"{len(PAGES)} Seiten ({len(urls)} in der Sitemap), Assets v{ASSET_V}")
 
