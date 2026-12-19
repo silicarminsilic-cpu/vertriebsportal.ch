@@ -64,3 +64,31 @@ Bewusst **nicht** als eigene Seiten angelegt: Neukundengewinnung, Performance-Ma
 Vertriebsoptimierung, Leads kaufen und Vertrieb outsourcen (kein freigegebenes Angebot) sowie Städteseiten (kein Standort in der Schweiz).
 
 Die Keywords sind strategische Kandidaten ohne verifizierte Suchvolumen. Sobald die Search Console verbunden ist, sollten Impressionen, Klickrate und Positionen nach URL ausgewertet werden.
+
+## SEO-Ausbau Dezember 2026 (`content/seo2027.py`)
+
+Themen-Cluster: Jede Leistungsseite ist ein Hub, und die Ratgeber eines Clusters verlinken darauf (und umgekehrt über «Ratgeber zum Thema»).
+
+| Suchbegriffe (Kandidaten) | Ziel-URL |
+|---|---|
+| Marketing Schweiz, Marketing für KMU Schweiz | `/` |
+| Digitales Marketing Schweiz, Online-Marketing Schweiz, Marketingagentur Schweiz | `/leistungen/online-marketing/` |
+| Website erstellen lassen Schweiz, Websites Schweiz, Webdesign Schweiz | `/leistungen/website-erstellen-lassen/` |
+| Website Kosten Schweiz | `/ratgeber/was-kostet-eine-website/` |
+| Leadgenerierung Schweiz, Leads generieren, B2B-Leadgenerierung | `/leistungen/leadgenerierung/` |
+| Leads Schweiz, Leads kaufen Schweiz | `/ratgeber/leads-kaufen-schweiz/` (informativ, kein Leadverkauf) |
+| KI Marketing Schweiz, KI für KMU | `/ratgeber/ki-marketing-kmu-schweiz/` |
+| KI-Texte SEO, KI-Inhalte Google | `/ratgeber/ki-texte-website-google/` |
+| Sichtbar in ChatGPT / Google-KI-Übersicht | `/ratgeber/sichtbar-in-ki-suche/` |
+| Google Ads Kosten Schweiz | `/ratgeber/google-ads-kosten-schweiz/` |
+| Google Ads oder Meta Ads | `/ratgeber/google-ads-oder-meta-ads/` |
+| Marketingagentur Kosten Schweiz | `/ratgeber/marketingagentur-kosten-schweiz/` |
+| Digitale Marketingstrategie KMU | `/ratgeber/digitale-marketingstrategie-kmu/` |
+| Google-Sichtbarkeit verbessern, lokales SEO, Google-Unternehmensprofil | `/ratgeber/google-sichtbarkeit-verbessern/` |
+| Vertrieb digitalisieren KMU | `/ratgeber/vertrieb-digitalisieren-kmu/` |
+| Handwerker mehr Aufträge | `/ratgeber/handwerker-mehr-auftraege/` |
+| Begriffe (CPC, Lead, Conversion …) | `/ratgeber/marketing-glossar/` |
+
+Jeder neue Artikel hat eine «Kurz gesagt»-Antwort oben (für Snippets und KI-Übersichten), ein Inhaltsverzeichnis, FAQ, passende Produkte und einen Link zur Hub-Leistung.
+`/llms.txt` listet Produkte, Preise, Leistungen und Ratgeber für KI-Dienste (vorgeschlagenes Format, kein offizieller Standard).
+Nächste Themen: Website für Coiffeure, Autogarage online Termine, Newsletter für KMU, Instagram für lokale Geschäfte, Bewertungen gewinnen. Pro Monat ein Artikel; Prioritäten nach Search-Console-Daten anpassen.
