@@ -456,6 +456,22 @@ table.cmp td.n{color:#9aa8b8}
 @media (max-width:640px){.ftr-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media (max-width:360px){.ftr-top{grid-template-columns:minmax(0,1fr)}}
 .ms .ms-in{color:#5b6573}
+/* SEO-Ausbau: Kurzantwort, Hub-Box, Glossar */
+.kurz{border-left:4px solid var(--blue);background:var(--blue-t);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:0 0 28px}
+.kurz .kurz-h{font-weight:700;margin:0 0 4px;font-size:15px;color:var(--blue)}
+.kurz p:last-child{margin:0}
+.hub-box{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:40px;padding:20px 24px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.hub-box .hub-t{font-weight:680;font-size:19px;margin:2px 0}
+.glossar{margin:0}
+.glossar .gl{padding:16px 0;border-top:1px solid var(--line);scroll-margin-top:96px}
+.glossar .gl:first-child{border-top:0}
+.glossar dt{font-weight:680;font-size:18px;margin-bottom:4px}
+.glossar dd{margin:0;color:var(--mut)}
+.glossar .gl:target{background:var(--blue-t);margin:0 -12px;padding:16px 12px;border-radius:var(--r-s)}
+.prose .tbl-wrap{margin:0 0 1em}
+.prose table:not(.cmp){display:block;overflow-x:auto;width:100%;border-collapse:collapse;font-size:15.5px;margin:0 0 1em}
+.prose table:not(.cmp) th,.prose table:not(.cmp) td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.prose table:not(.cmp) thead th{background:var(--bg)}
 
 :root{--font-ui:var(--font);--font-display:var(--font)}
 /* =====================================================================
